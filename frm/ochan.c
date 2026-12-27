@@ -14,6 +14,7 @@
 */
 
 #include <stdio.h>
+#include <sys/wait.h>
 #include <carl/carl.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -102,5 +103,11 @@ main(argc, argv) int argc; char *argv[]; {
 	for( i = 0; i < nchan; i++ )
 	    if( !fwrite( &frame[i], sizeof(float), 1, pipe_in[i] ) )
 		ERR("chan: unable to write process input pipes\n");
-    } else wait( &status );
+    }
+/* let the processes see the end of their input, then wait for the output */
+    for ( i = 0; i < nchan; i++ )
+	fclose( pipe_in[i] );
+    while ( wait( &status ) > 0 )
+	;
+    exit(0);
 }
