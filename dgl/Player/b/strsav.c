@@ -1,6 +1,8 @@
 /* strsav.c	2.1	(CARL)	10/26/85	23:49:38 */
 
 # include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 
 int strsav_error;
 

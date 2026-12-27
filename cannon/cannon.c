@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <time.h>
 #include <carl/frm.h>
 #include <carl/libran.h>
 #include <carl/defaults.h>

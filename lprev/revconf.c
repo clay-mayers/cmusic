@@ -1,4 +1,5 @@
 #include<stdio.h>
+#include <stdlib.h>
 #define TAP 't'
 #define CMB 'c'
 #define APS 'a'

@@ -1,5 +1,6 @@
 /* strsav.c	1.1	(CARL)	7/25/84	13:44:54 */
 # include <stdio.h>
+#include <string.h>
 extern char *malloc(), *calloc(), *realloc();
 
 /*
@@ -15,7 +16,6 @@ strsav (base, string)
 char ***base,
        *string;
 {
-	extern char *strcpy();
 	register unsigned strl;
 
 	if (string == NULL)

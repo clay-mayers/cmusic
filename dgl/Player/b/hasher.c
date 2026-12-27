@@ -1,6 +1,8 @@
 /* hasher.c	2.1	(CARL)	10/26/85	23:49:33 */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "hasher.h"
 
 static struct nlist *hashtab[HASHSIZE];
@@ -8,7 +10,7 @@ static struct nlist *hashtab[HASHSIZE];
 char *strcopy(s)		/* invent and copy a string */
 	char *s;
 {
-	char *p = NULL, *malloc();
+	char *p = NULL;
 
 	if ((p = malloc(strlen(s)+1)) != NULL)
 		strcpy(p,s);
@@ -60,7 +62,7 @@ install(name, type)
 	char *type;
 {
 	struct nlist *np, *lookup();
-	char *strcopy(), *malloc();
+	char *strcopy();
 	int hashval;
 
 	if ((np = lookup(name)) == NULL) /* not found */

@@ -5,6 +5,7 @@
  */
 
 #include <stdio.h>
+#include <string.h>
 #include <ctype.h>
 extern char *malloc(), *calloc(), *realloc();
 #define ENDLIST(p,n,r) for(p=r; p->n; p=p->n)
@@ -33,8 +34,7 @@ else { \
 #define RPN 64
 
 /* SDY 
-extern char   *strcat ();
-extern char   *strcpy (), *strncpy (), *index (), *rindex ();
+extern char   *index (), *rindex ();
 extern char   *sprintf ();
 */
 
@@ -73,7 +73,7 @@ char   *expression,
        *binops,
        *postops;
 {
-	extern char *index(), *strcpy();
+	extern char *index();
 	char   *expr = expression,
 	       *ptr[3];
 	int     lmatch,

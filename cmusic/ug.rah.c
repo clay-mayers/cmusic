@@ -1,6 +1,7 @@
 /* Random and Hold Signal Generator */
 
 #include "mm.head.h"
+#include <stdlib.h>
 #include "ug.head.h"
 
 #define	AMP	1

@@ -3,6 +3,7 @@
 #include "mm.head.h"
 #include "ug.head.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 #define IN	1
 #define MAXTIME	2

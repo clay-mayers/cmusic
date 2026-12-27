@@ -17,4 +17,5 @@ extern char **divert_body, **divert_instance_decl;
 extern long divert_body_cnt, divert_instance_decl_cnt;
 extern long divert_body_len, divert_instance_decl_len;
 long divert(), undivert();
+extern struct nlist *lookup();
 extern int integer;

@@ -1,6 +1,7 @@
 /* frand.c	1.2	(CARL)	9/17/86	23:21:14 */
 
 #include <math.h>
+#include <stdlib.h>
 
 /* 
  * frand - return a double precision floating point random number scaled

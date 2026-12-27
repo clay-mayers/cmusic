@@ -1,6 +1,7 @@
 /* White Noise Generator */
 
 #include "ug.head.h"
+#include <stdlib.h>
 
 #define	AMP	1
 

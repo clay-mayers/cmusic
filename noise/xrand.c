@@ -3,6 +3,7 @@
 #include<carl/carl.h>
 
 static          fxini;
+extern double   brand();
 
 double 
 xrand(lb, ub, rolloff, mix, seq)

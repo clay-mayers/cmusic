@@ -5,6 +5,7 @@
 extern int      arg_index;	/* from crack() */
 extern char    *arg_option;
 extern double   xrand();
+extern double   brand();
 
 main(argc, argv)
 	char          **argv;

@@ -10,7 +10,7 @@ FILE **ipp; char *din;
     iname[0] = NULL;	/* Force getfil to prompt for filenames */
     if (isatty(0))			/* Get input */ 
 	{
-	    if (din == NULL) din = cat("testin.dat",0);
+	    if (din == NULL) din = cat("testin.dat",NULL);
 	    if (!getfil(ipp,READM,iname,din))exit(0);
 	    fprintf(stderr," Reading: %s\n", iname);
 	    /* Read header here if there is one */

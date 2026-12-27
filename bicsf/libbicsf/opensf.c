@@ -2,6 +2,7 @@
 #include <sys/stat.h>
 #include <sfheader.h>
 #include <stdio.h>
+#include <fcntl.h>
 #define IRCAM_SFS
 #include <sndio.h>
 #include <snd.h>

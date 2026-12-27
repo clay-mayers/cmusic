@@ -230,6 +230,7 @@ fsave(x, buf, i, len)
 getquad(theta, offset)
 	float theta, offset;
 {
+	extern float circlemod();
 	theta = circlemod(theta-offset);
 	if (theta < Piovr2) return(1);
 	else

@@ -44,10 +44,8 @@ typedef int filedes;
 
 struct strarr { char string[CMDSIZ]; } stra[8];
 
-/*char *getsn();
+char *getsn();
 char *newstr();
-char *malloc();
-*/
 
 char *cat();
 char *catm();

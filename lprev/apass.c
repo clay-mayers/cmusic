@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "lprev.h"
 #include "apass.h"
 float **apz;			/* pointers to allpass z-delay buffers */

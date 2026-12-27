@@ -1,5 +1,8 @@
 #include "sfheader.h"
 #include <stdio.h>
+#include <string.h>
+#include <strings.h>
+#include <time.h>
 #include <sys/file.h>
 #include <sys/types.h>
 #include <sys/stat.h>

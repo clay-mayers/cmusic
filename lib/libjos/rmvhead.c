@@ -13,7 +13,7 @@ char *fn;		/* the last '/'. If there is no '/',	   	*/
     len = 0;
     e = NULL;
     for (h=fn; *h != NULLC; h++) if (*h == '/') e = h;
-    if (!e) return(cat(fn,0));
+    if (!e) return(cat(fn,NULL));
     for (h = e+1; *h != NULLC; h++) len++ ;
     o = malloc(len+1);
     if (o == NULL) err("rmvhead: no free storage"); 

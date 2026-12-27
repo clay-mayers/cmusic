@@ -1,6 +1,7 @@
 /* dvrt.c	2.1	(CARL)	10/26/85	23:49:30 */
 
 #include <stdio.h>
+#include <stdlib.h>
 
 char **base;
 long cnt;

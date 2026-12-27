@@ -27,6 +27,7 @@ double Tempo(tempofun, abstart, absdur, abs_total_dur)
  */
 {
 	double seg_per_sec, x, ub;
+	extern long Func_length();
 	long fl;
 	double dursum=0.0, absend = abstart + absdur;
 

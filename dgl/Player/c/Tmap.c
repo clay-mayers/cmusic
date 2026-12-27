@@ -21,6 +21,7 @@ double Tmap(tempofun, time, abs_total_dur)
  * Returns the apropriate tempo-factored time.
  */
 {
+	extern long Func_length();
 	long fl, i;
 	register double t1, t2, f;
 

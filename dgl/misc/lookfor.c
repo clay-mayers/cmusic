@@ -3,6 +3,7 @@
 # include <utmp_.h>
 # include <signal.h>
 # include <stdio.h>
+#include <unistd.h>
 
 # define BEL	'\007'
 

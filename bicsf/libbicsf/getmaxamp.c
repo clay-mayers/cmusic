@@ -1,4 +1,6 @@
 # include <stdio.h>
+#include <strings.h>
+#include <time.h>
 
 #ifndef LINT
 static char SccsId[] = "@(#)getmaxamp.c	1.2	4/27/86	IRCAM";

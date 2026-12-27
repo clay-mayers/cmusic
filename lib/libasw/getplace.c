@@ -3,6 +3,7 @@
 # include "utmp_.h"
 # include <netdb.h>
 # include <stdio.h>
+#include <unistd.h>
 # include <stdlib.h>
 # include <string.h>
 
@@ -10,6 +11,7 @@ static char hostnam[BUFSIZ] =	"aswhost";
 static char	*remhost();
 static char	*strsave();
 
+char *
 _getplace() {
 	
 	extern char	*rindex();

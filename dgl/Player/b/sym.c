@@ -1,9 +1,11 @@
 /* sym.c	2.1	(CARL)	10/26/85	23:49:40 */
 
 #include <stdio.h>
+#include <string.h>
 #include <ctype.h>
 
 extern char *getsymbol();
+extern struct nlist *install();
 
 /*
  * main(argc, argv)

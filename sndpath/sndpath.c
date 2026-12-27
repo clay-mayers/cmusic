@@ -1,4 +1,6 @@
 # include <curses.h> 
+#include <stdlib.h>
+#include <string.h>
 # include <signal.h> 
 # include "list.h"
 extern int arg_index;

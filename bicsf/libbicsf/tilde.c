@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include <pwd.h>
 #define	DEFAULT_HOME_SFDIR	"/snd/"
 #define	HOME_SFDIR	"HOME_SFDIR"
@@ -16,7 +17,7 @@ char *
 tilde (new, old)
 char *new, *old;
 {
-    extern char *strcpy (), *getenv();
+    extern char *getenv();
     extern struct passwd *getpwuid (), *getpwnam ();
 
     char *envptr = NULL;

@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "lprev.h"
 #include "tap.h"
 #include <math.h>

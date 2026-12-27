@@ -37,9 +37,9 @@ char *name, *dname;
 
 # define E(name) (strlen(name)!=0)		/* `Exists' */
 
-    if(E(dhead) BUT !E(nhead)) ohead = cat(dhead,0); else ohead = cat("",nhead);
-    if(E(dbody) BUT !E(nbody)) obody = cat(dbody,0); else obody = cat("",nbody);
-    if(E(dtail) BUT !E(ntail)) otail = cat(dtail,0); else otail = cat("",ntail); 
+    if(E(dhead) BUT !E(nhead)) ohead = cat(dhead,NULL); else ohead = cat("",nhead);
+    if(E(dbody) BUT !E(nbody)) obody = cat(dbody,NULL); else obody = cat("",nbody);
+    if(E(dtail) BUT !E(ntail)) otail = cat(dtail,NULL); else otail = cat("",ntail); 
 /* Special hack for trailing `.' */
     for(t=otail; *t == '.'; t++);
     if(*otail != NULLC && (t-otail) == strlen(otail) ) otail++;

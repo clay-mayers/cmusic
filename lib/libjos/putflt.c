@@ -10,7 +10,7 @@ float *ic, *oc;
     FILE *fp;
     int i,j;
 
-    if (dname == NULL || *dname == NULLC) dname = (char *)cat("test.flt",0);
+    if (dname == NULL || *dname == NULLC) dname = (char *)cat("test.flt",NULL);
     fprintf(stderr,"Filter");
     if(!getfil(&fp,WRITEM,name,dname)) exit(0);
     fprintf(stderr," Writing: %s\n", name);

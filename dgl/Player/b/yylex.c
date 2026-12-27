@@ -1,6 +1,8 @@
 /* %M%	%I%	(CARL)	%G%	%U% */
 
 #include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "y.tab.h"
 #include "ymain.h"
 #include <ctype.h>

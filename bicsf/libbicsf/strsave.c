@@ -4,7 +4,8 @@
  *	sccs_id:	4/2/83	@(#)strsave.c	1.1	(Berkeley StatVax)
  */
 
-char *malloc(), *strcpy();
+#include <string.h>
+char *malloc();
 
 char *strsave(s)
 	register char	*s;

@@ -1,5 +1,6 @@
 /* floor.c	1.1	(CARL)	7/25/84	13:42:17 */
 
+#include <math.h>
 /*
  * floor and ceil-- greatest integer <= arg
  * (resp least >=)

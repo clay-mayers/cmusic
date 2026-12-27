@@ -11,7 +11,7 @@ int def; char *name;
     boolean white;
 
     fprintf(stderr,cat(name,"(=%d):"),def);
-    line = getsn(0,0);
+    line = getsn((char *) NULL,0);
     white = TRUE;
     val = atoi(line);
     while(*line != NULLC)  if( isdigit(*line++) ) white = FALSE; 

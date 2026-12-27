@@ -1,4 +1,5 @@
 #include "mm.head.h"
+#include <string.h>
 #include "ug.defs.h"
 #include <stdlib.h>
 

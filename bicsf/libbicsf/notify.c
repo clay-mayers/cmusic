@@ -1,5 +1,6 @@
 /* notify.c	1.1	(CARL)	7/25/84	13:43:33 */
 #include <stdio.h>
+#include <string.h>
 #include <_utmp.h>
 #include <pwd.h>
 #include <whoami.h>
@@ -17,7 +18,6 @@ notify (who, message)
 char   *who,
        *message;
 {
-	extern char   *strcpy (), *strcat();
 	register char  *s;
 	register        FILE * fi;
 	extern char     _sobuf[];

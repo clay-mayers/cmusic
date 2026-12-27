@@ -2,6 +2,8 @@
 #include <sys/stat.h>
 #include <sfheader.h>
 #include <stdio.h>
+#include <fcntl.h>
+#include <stdlib.h>
 
 getflbuf(buf,beg,dur,name)
 	float	*buf;

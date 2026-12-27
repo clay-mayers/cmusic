@@ -1,6 +1,7 @@
 /*spl - spline function subroutine */
 
 #include <stdio.h>
+#include <stdlib.h>
 
 extern double atof();
 

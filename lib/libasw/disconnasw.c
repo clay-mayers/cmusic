@@ -1,6 +1,7 @@
 /* disconnasw.c	1.2	(CARL)	4/18/84	15:30:06 */
 
 # include <stdio.h>
+#include <unistd.h>
 #include <strings.h>
 #include <stdlib.h>
 
