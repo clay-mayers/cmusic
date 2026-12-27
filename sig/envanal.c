@@ -148,7 +148,7 @@ main(argc, argv)
 	if (verbose)
 	    {
 	    fprintf(stderr, "pass one:\n");
-	    fprintf(stderr, "\tnsamps=%d\tnsegs=%d\tcompression=%f\n", scnt, i, 
+	    fprintf(stderr, "\tnsamps=%ld\tnsegs=%d\tcompression=%f\n", scnt, i, 
 		    scnt*1.0/(i==0?1:i));
 	    for (k = 0; k < i; k++)
 		{
@@ -185,7 +185,7 @@ main(argc, argv)
 	if (verbose)
 	    {
 	    fprintf(stderr, "pass two:\n");
-	    fprintf(stderr, "\tnsamps=%d\tnsegs=%d\tcompression=%f\n", scnt, j, 
+	    fprintf(stderr, "\tnsamps=%ld\tnsegs=%d\tcompression=%f\n", scnt, j, 
 		    scnt*1.0/(j==0?1:j));
 	    for (k = 0; k < i; k++)
 		{
@@ -268,7 +268,7 @@ envanal(s, sb, i, durT, yT, sumT)
 	segd = sb[i].dir == s->dir ? 1 : 0;
 	if (scnt == 0) segd = 1;
 	if (bug == ENVBUG) fprintf(stderr, 
-	    "mseg %d:%d - %d\t%f - %f\t%2d\n",
+	    "mseg %ld:%ld - %ld\t%f - %f\t%2d\n",
 	    scnt, s->lbeg, s->lend, s->vbeg, s->vend,
 	    s->dir);
 	if (bug == ENVBUG) 
@@ -291,7 +291,7 @@ envanal(s, sb, i, durT, yT, sumT)
 		sb[i].lend += s->lend - s->lbeg;
 		sb[i].vend = s->vend;
 		if (bug == ENVBUG) fprintf(stderr, 
-		    "xMseg %d:%d - %d\t%f - %f\t%2d\n",
+		    "xMseg %d:%ld - %ld\t%f - %f\t%2d\n",
 		    i, sb[i].lbeg, sb[i].lend, sb[i].vbeg, sb[i].vend,
 		    sb[i].dir);
 		}
@@ -310,7 +310,7 @@ envanal(s, sb, i, durT, yT, sumT)
 			}
 		/* complete old macroSeg */
 		if (bug == ENVBUG) fprintf(stderr, 
-		    "oMseg %d:%d - %d\t%f - %f\t%2d\n",
+		    "oMseg %d:%ld - %ld\t%f - %f\t%2d\n",
 		    i, sb[i].lbeg, sb[i].lend, sb[i].vbeg, sb[i].vend,
 		    sb[i].dir);
 		/* start new macroSeg */
@@ -321,7 +321,7 @@ envanal(s, sb, i, durT, yT, sumT)
 		sb[i].vend = s->vend;
 		sb[i].dir = s->dir;
 		if (bug == ENVBUG) fprintf(stderr, 
-		    "nMseg %d:%d - %d\t%f - %f\t%2d\n",
+		    "nMseg %d:%ld - %ld\t%f - %f\t%2d\n",
 		    i, sb[i].lbeg, sb[i].lend, sb[i].vbeg, sb[i].vend,
 		    sb[i].dir);
 		}
@@ -336,7 +336,7 @@ putout(sb, n, srate)
 	if (omode == SEG)
 	    for (i = 0; i <= n; i++)
 		printf(
-		"%d:\tx: %dS(%6.3fs)<==>%dS(%6.3fs)\ty: %6.5f<==>%6.5f\t%2d\n",
+		"%d:\tx: %ldS(%6.3fs)<==>%ldS(%6.3fs)\ty: %6.5f<==>%6.5f\t%2d\n",
 		    i, sb[i].lbeg, sb[i].lbeg/srate, 
 		    sb[i].lend, sb[i].lend/srate, 
 		    sb[i].vbeg, sb[i].vend, sb[i].dir);

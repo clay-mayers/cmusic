@@ -173,7 +173,7 @@ main(argc, argv)
 	 */
 
 		if (rflag & SFMT)
-			printf("%d\t", cnt);
+			printf("%ld\t", cnt);
 
 		/* print samples */
 		val = input * foprec;
@@ -347,7 +347,7 @@ getsam(sample, iflag)
 	float *sample; int iflag;
 {
 	int rtn;
-	long x;
+	int x;		/* 32 bits, so that ffff8000 is read as negative */
 	short s;
 	char c[128];
 

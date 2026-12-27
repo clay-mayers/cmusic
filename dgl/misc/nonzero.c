@@ -26,7 +26,7 @@ main(argc, argv)
 	{
 	if (input != 0.0)
 	    if (omode)
-		printf("%ds\t(%fS)=\t%f\n", i, i/srate, input);
+		printf("%lds\t(%fS)=\t%f\n", i, i/srate, input);
 	    else
 		putfloat(&input);
 	i++;

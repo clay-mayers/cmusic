@@ -58,7 +58,7 @@ main(narg, argv) int
 	for (i = 0; i < nc; i++)
 		tcoef[i] *= (float) (length - closed) / tcoef[nc - 1];
 	if (scale == 0.0) {
-		fprintf(stderr, "GEN4: all-zero f%d\n");
+		fprintf(stderr, "GEN4: all-zero function\n");
 		exit(-1);
 	}
 	for (

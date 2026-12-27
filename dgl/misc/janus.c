@@ -50,7 +50,7 @@ main(argc, argv)
 			output = janbeg(input, beg);
 		else 
 			output = input;
-		if (otty) printf("%d:\t%f\n", cnt, output);
+		if (otty) printf("%ld:\t%f\n", cnt, output);
 		else putfloat(&output);
 		cnt++;
 		}
@@ -58,7 +58,7 @@ main(argc, argv)
 	while (bufend(&input) > 0)
 		{
 		output = janend(input, end);
-		if (otty) printf("%d:\t%f\n", cnt++, output);
+		if (otty) printf("%ld:\t%f\n", cnt++, output);
 		else putfloat(&output);
 		}
 

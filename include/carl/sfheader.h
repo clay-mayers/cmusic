@@ -84,10 +84,11 @@ typedef struct sfcode {
 	short	bsize;		/* Total nr bytes of added information */
 } SFCODE;			
 
+	/* these are stored in the file, so they must stay 32 bits wide */
 typedef struct sfmaxamp {		
 	float	value[SF_MAXCHAN];	/* peak amp per channel */
-	long	samploc[SF_MAXCHAN];	/* location of maxamp sample */
-	long	timetag;  		/* date maxamp was updated */
+	int	samploc[SF_MAXCHAN];	/* location of maxamp sample */
+	int	timetag;  		/* date maxamp was updated */
 } SFMAXAMP;   				
 
 	/*

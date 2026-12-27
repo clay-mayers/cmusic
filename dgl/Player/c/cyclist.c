@@ -18,13 +18,13 @@ static pcls(h)
 	if (h == NULL)
 		return(-1);
 	printf(
-"name=%s\th=%x\ttype=%d\thcl_len=%d\thcl_nh=%x\thcl_np=%x\n", 
+"name=%s\th=%p\ttype=%d\thcl_len=%d\thcl_nh=%p\thcl_np=%p\n", 
 		h->hcl_nn, 
 		h, h->hcl_type, h->hcl_len,
-		h->hcl_np);
+		h->hcl_nh, h->hcl_np);
 	for (x = h->hcl_nh; x != NULL; x = x->cl_next) {
 		printf(
-"x=%x\tdat=%s\tmeas=%s\tbcnt=%d times=%d\n\tnxt=%x lst=%x br=%x\n",
+"x=%p\tdat=%s\tmeas=%s\tbcnt=%d times=%d\n\tnxt=%p lst=%p br=%p\n",
 			 x, x->cl_datum, x->cl_meas_id, x->cl_fbcnt, x->cl_ftimes, 
 			 x->cl_next, x->cl_last, x->cl_fbranch);
 		printf("\tchord=%d\tstop=%d\thold=%d\n",
@@ -41,11 +41,11 @@ static pcl(h)
 	if (h == NULL)
 		return(-1);
 	printf(
-	    "name=%s\th=%x\ttype=%d\thcl_len=%d\thcl_nh=%x\thcl_np=%x\n", 
-	    h->hcl_nn, h, h->hcl_type, h->hcl_len, h->hcl_np);
+	    "name=%s\th=%p\ttype=%d\thcl_len=%d\thcl_nh=%p\thcl_np=%p\n", 
+	    h->hcl_nn, h, h->hcl_type, h->hcl_len, h->hcl_nh, h->hcl_np);
 	x = h->hcl_np;
 	printf(
-	    "x=%x\tdat=%s\tmeas=%s\tbcnt=%d times=%d\n\tnxt=%x lst=%x br=%x\n",
+	    "x=%p\tdat=%s\tmeas=%s\tbcnt=%d times=%d\n\tnxt=%p lst=%p br=%p\n",
 		 x, x->cl_datum, x->cl_meas_id, x->cl_fbcnt, x->cl_ftimes, 
 		 x->cl_next, x->cl_last, x->cl_fbranch);
 	printf("\tchord=%d\tstop=%d\thold=%d\n",
@@ -222,7 +222,7 @@ buildnotes(h, nl)
 			andflag = 0;
 
 	if (_Pdebug & CYCLIST)
-		fprintf(stderr, "buildnotes:h=%x nl=|%s|\n", h, nl);
+		fprintf(stderr, "buildnotes:h=%p nl=|%s|\n", h, nl);
 	/* squirl away a copy */
 	if ((h->hcl_raw = (char *) malloc((unsigned) strlen(nl)+1)) == NULL)
 		malerr("buildnotes", 1);
@@ -503,7 +503,7 @@ getid(x)
 	register struct hlist *hl;
 
 	if (_Pdebug & CYCLIST)
-		fprintf(stderr, "getid:x=%x\n", x);
+		fprintf(stderr, "getid:x=%p\n", x);
 
 	if ((hl = lookup(x, AT_CYCLIST)) == NULL)
 		return(newid(x));

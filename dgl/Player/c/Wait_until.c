@@ -39,7 +39,7 @@ Wait_until(time)
 # ifdef P_DEBUG
 			if (_Pdebug & RUN_ARBITER) 
 			    fprintf(stderr, 
-				"run_arbiter: killing %s:%x\n",
+				"run_arbiter: killing %s:%p\n",
 				Self->P_name, Self);
 # endif P_DEBUG
 			Self->P_runstat = P_STUNNED;

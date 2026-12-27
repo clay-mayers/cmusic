@@ -103,7 +103,7 @@ instrument(){
 	BARE0(";\n");
 	if(!strcmp(up->ug_name, "out") && ug->n_arg != Nchan){
 	    Error++;
-	    sprintf(Junk,"%d channels but %d inputs to 'out'\n",
+	    sprintf(Junk,"%ld channels but %d inputs to 'out'\n",
 		Nchan, ug->n_arg);
 	    print(Junk);
 	}

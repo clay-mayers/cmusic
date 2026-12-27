@@ -41,7 +41,7 @@ extern int fputlong();
 #define getlong(fptr)fgetlong(fptr,stdin)
 #define putfloat(fptr)fputfloat(fptr,stdout)
 #define putshort(fptr)fputshort(fptr,stdout)
-#define putlong(fptr)fputlong(fptr,stdin)
+#define putlong(fptr)fputlong(fptr,stdout)
 #define flushfloat()fflushfloat(stdout)
 #define flushshort()fflushshort(stdout)
 #define flushlong()fflushlong(stdout)

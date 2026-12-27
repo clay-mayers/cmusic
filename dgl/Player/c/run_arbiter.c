@@ -28,7 +28,7 @@ run_arbiter()
 # ifdef P_DEBUG
 			if (_Pdebug & RUN_ARBITER)
 			    fprintf(stderr, 
-				"run_arbiter: P_runstat for %s:%x = %d\n",
+				"run_arbiter: P_runstat for %s:%p = %d\n",
 				p->P_name, p, p->P_runstat);
 # endif P_DEBUG
 			continue;
@@ -41,7 +41,7 @@ run_arbiter()
 # ifdef P_DEBUG
 				if (_Pdebug & RUN_ARBITER) 
 				    fprintf(stderr, 
-					"run_arbiter: killing %s:%x\n",
+					"run_arbiter: killing %s:%p\n",
 					p->P_name, p);
 # endif P_DEBUG
 				Kill(p);
@@ -72,7 +72,7 @@ run_arbiter()
 		p->P_reststat = 0;	/* turn off resting */
 # ifdef P_DEBUG
 		if (_Pdebug & RUN_ARBITER)
-		    fprintf(stderr, "run_arbiter: %f:\trunning %s:%x\n", 
+		    fprintf(stderr, "run_arbiter: %f:\trunning %s:%p\n", 
 			Now, p->P_name, Self);
 # endif P_DEBUG
 		z = (p->P_cproc)(Self);	/* call it */

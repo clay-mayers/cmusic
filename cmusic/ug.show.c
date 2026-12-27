@@ -10,17 +10,17 @@ UGHEAD{
      register int anyprinted = 0;
 
     fputs("SHOW:",stderr);
-    sprintf(Junk," narg=%d, Ngen=%d\n",narg, Ngen);
+    sprintf(Junk," narg=%ld, Ngen=%ld\n",narg, Ngen);
     fputs(Junk, stderr);
     for(arg=0;arg<narg;arg++)
-	sprintf(Junk," ap[%d]=0%O, lens[%d]=%.0f, incs[%d]=%d\n",
-	    arg,ap[arg],arg,lens[arg],arg,incs[arg]);
+	sprintf(Junk," ap[%ld]=%p, lens[%ld]=%.0f, incs[%ld]=%ld\n",
+	    arg,(char *) ap[arg].v,arg,lens[arg],arg,incs[arg]);
         fputs(Junk, stderr);
     UGLOOP{
 	for(arg=0; arg<narg; arg++){
 	    anyprinted = 0;
 	    if(i == 0 || incs[arg] != 0){
-		sprintf(Junk," Arg[%d]=%8.3f",arg,VAL(arg));
+		sprintf(Junk," Arg[%ld]=%8.3f",arg,VAL(arg));
 		fputs(Junk, stderr);
 		anyprinted = 1;
 	    }

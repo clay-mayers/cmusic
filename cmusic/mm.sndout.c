@@ -18,12 +18,12 @@ sndout(){
     if( (scount += Ngen) >= Srate)scount -= Srate;
     if(scount < Ngen){
 	dcount++;
-	PROUT(":%d",dcount);
+	PROUT(":%ld",dcount);
 	PROUT("(%f)",dmax);
-	if(Timer)fprintf(stderr, ":%d(%f)",dcount,dmax);
+	if(Timer)fprintf(stderr, ":%ld(%f)",dcount,dmax);
 	dmax = 0.0;
 	dclipped = Clipped - lastclipped;
-	if(dclipped)PROUT("[%d]", dclipped);
+	if(dclipped)PROUT("[%ld]", dclipped);
 	lastclipped = Clipped;
 	if(!(dcount%5))PROUT("\n",stderr);
     }
@@ -45,8 +45,8 @@ sndout(){
 		    char srate[32], nchan[32];
 
 		    first++;
-		    sprintf(srate, "%d", Srate);
-		    sprintf(nchan, "%d", Nchan);
+		    sprintf(srate, "%ld", Srate);
+		    sprintf(nchan, "%ld", Nchan);
 		    if (!Floatout)
 			    set_sample_size(sizeof(short));
 		    if (stdheader(stdout, Infilename, srate, nchan, 
@@ -66,7 +66,7 @@ sndout(){
 	if (Floatout) {
 		if (fputfbuf(Outblock,n,stdout) != n)
 			fprintf(stderr,
-				"sndout: failed to write %d float frames\n", n);
+				"sndout: failed to write %ld float frames\n", n);
 	} else fputsbuf(Sampout,n,stdout);
 	/* SDY
 	 * we have to fix the fputsbuf as well

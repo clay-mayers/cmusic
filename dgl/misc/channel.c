@@ -46,7 +46,7 @@ main(argc, argv)
 			i++;
 			if (!chans[++y >= nc ? (y = 0)  : y]) 
 				continue;
-			printf("%d\t%f\n", i, sample);
+			printf("%ld\t%f\n", i, sample);
 		}
 	}
 

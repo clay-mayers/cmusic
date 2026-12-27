@@ -136,10 +136,10 @@ main(argc, argv)
 		}
 		else
 			if (rflag == 2)
-				printf("%d\t", cnt);
+				printf("%ld\t", cnt);
 			else
 				if (rflag == 3)
-				printf("%d\t %6.3f sec\t",cnt,cnt*invsrate);
+				printf("%ld\t %6.3f sec\t",cnt,cnt*invsrate);
 				else
 					if (rflag == 4){
 						if (otty)
@@ -149,7 +149,7 @@ main(argc, argv)
 					}
 					else
 						if (rflag == 6)
-							printf("%d\t %g Hz\t",
+							printf("%ld\t %g Hz\t",
 							cnt,cnt*invsrate);
 
 		/* print samples */

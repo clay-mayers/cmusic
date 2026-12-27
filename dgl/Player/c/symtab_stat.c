@@ -30,7 +30,7 @@ pr_symtab(ss)
 	if (ss == AT_CLASS || ss == AT_CYCLIST) {
 	    for (i = 0; i < HSIZE; i++) {
 		for (hl = ss->ss_hlist[i]; hl != NULL; hl = hl->hl_next) {
-		    fprintf(1, "%s[%d]:\t0x%x\t", ss->ss_name, i, hl->hl_sym);
+		    fprintf(1, "%s[%d]:\t%p\t", ss->ss_name, i, hl->hl_sym);
 		    pr_symval(ss, hl);
 		    hit++;
 		}
@@ -53,16 +53,16 @@ pr_symval(ss, hl)
 {
 	switch (ss->ss_type) {
 		case ST_CLASS:
-			fprintf(1, "%x\n", hl->hl_val.st_class);
+			fprintf(1, "%p\n", hl->hl_val.st_class);
 			break;
 		case ST_CYCLIST:
-			fprintf(1, "%x\n", hl->hl_val.st_cycl);
+			fprintf(1, "%p\n", hl->hl_val.st_cycl);
 			break;
 		case ST_CYCLABL:
-			fprintf(1, "%x\n", hl->hl_val.st_cycl);
+			fprintf(1, "%p\n", hl->hl_val.st_cycl);
 			break;
 		case ST_STR_CLASS:
-			fprintf(1, "%x\n", hl->hl_val.st_class);
+			fprintf(1, "%p\n", hl->hl_val.st_class);
 			break;
 		default:
 			fprintf(1, "install: invalid type=%d\n", ss->ss_type);

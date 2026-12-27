@@ -226,7 +226,7 @@ main(narg,argv)
 
 /* write header to stdout */
 
-	sprintf(chbuf,"%d",N);
+	sprintf(chbuf,"%ld",N);
 	addprop(stdin,"BlockSize",chbuf);
 
 	addprop(stdin,H_SNDOUT_FORMAT,H_FLOATSAM);	/* -of */
@@ -237,7 +237,7 @@ main(narg,argv)
 /* skip over sampa input samples, then read next sdur samples */
 
 	for (ns=0; ns<sampa; ns++) if (getfloat(sbuf) <= 0){ 
-		fprintf(stderr,"spect: only %d input samples\n",ns);
+		fprintf(stderr,"spect: only %ld input samples\n",ns);
 		exit(1);
 	}
 	for (i=0; i<sdur;  i++) if (getfloat(tbuf+i) <= 0){

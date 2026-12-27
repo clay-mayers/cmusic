@@ -169,7 +169,7 @@ procomsr(inp, outp, srchange)
 	if ((srate = getprop(inp, H_SRATE)) == NULL)
 		return;
 
-	if (sscanf(srate, "%f", &osrate) != 1)
+	if (sscanf(srate, "%lf", &osrate) != 1)
 		return;
 
 	sprintf(bsrate, "%g", osrate * srchange);

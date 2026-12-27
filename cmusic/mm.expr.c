@@ -56,7 +56,7 @@ float expr(string) char *string;{
 		if(n > Pmax){
 		    Pmax = n;
 		    EXTEND(Pp, Params, Pmax+1, union slot);
-		    PROUT("%d note parameters (due to expression reference).\n",
+		    PROUT("%ld note parameters (due to expression reference).\n",
 			Pmax+1);
 		}
 		stack[++top] = (Params + n)->f;
@@ -67,7 +67,7 @@ float expr(string) char *string;{
 		if(n > Vmax){
 		    Vmax = n;
 		    EXTEND(Vp, Vars, Vmax+1, union slot);
-		   PROUT("%d static variables (due to expression reference).\n",
+		   PROUT("%ld static variables (due to expression reference).\n",
 			Vmax+1);
 		}
 		stack[++top] = (Vars + n)->f;

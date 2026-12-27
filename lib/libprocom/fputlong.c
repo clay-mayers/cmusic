@@ -25,12 +25,15 @@ fputlong(sp, iop)
 	long *sp;
 	FILE *iop;
 {
+	int x;		/* longsams are 32 bits wide in the file */
+
 	if (fb[fileno(iop)].gpflt == 0) {	/* first time? */
-		set_sample_size(sizeof(long));
+		set_sample_size(sizeof(int));
 		if (pinit(iop))		/* make sure everything is set up */
 			return(-1);
 	}
-	if (putbytes((char *) sp, sizeof(long), 1, iop) != 1)
+	x = *sp;
+	if (putbytes((char *) &x, sizeof(int), 1, iop) != 1)
 		return(-1);
-	return(sizeof(long));
+	return(sizeof(int));
 }

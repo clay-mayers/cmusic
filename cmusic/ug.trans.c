@@ -26,7 +26,7 @@ UGHEAD{
 	SSE = narg - 2 ;
 	if(narg < 9 || (narg-9)%3){
 	    Error++ ;
-	    PROUT("TRANS: Illegal number (%d) of arguments\n", narg) ;
+	    PROUT("TRANS: Illegal number (%ld) of arguments\n", narg) ;
 	    return ;
 	}
 	if(VAL(SSE) <= 0.)

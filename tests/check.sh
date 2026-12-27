@@ -46,6 +46,14 @@ done
 wait
 cat "$T"/*.res
 
+if cc -w $STD -Wno-implicit-function-declaration -Ibicsf/include -Iinclude tests/sfheader.c lib/libbicsf.a lib/libcarl.a -lm -o "$T/sfheader" &&
+	TZ=UTC0 "$T/sfheader" < tests/ref32/maxamp.sfh > "$T/sf.txt" &&
+	grep -q 'channel 1: maxamp: 5.000000e-01 loc: 388' "$T/sf.txt" &&
+	grep -q 'Dec 27 20:03:47 2026' "$T/sf.txt"
+then echo "ok    sound file header written by a 32-bit build"
+else echo "FAIL  sound file header written by a 32-bit build"
+fi | tee "$T/sf.res"
+
 sh tests/header.sh "$T" | tee "$T/header.res"
 
 if grep -q '^FAIL' "$T"/*.res; then echo "check FAILED"; exit 1; fi

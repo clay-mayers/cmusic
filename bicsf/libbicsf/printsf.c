@@ -14,6 +14,7 @@ printsf(sfh)
 SFHEADER *sfh;
 {
 	SFMAXAMP sfm;
+	time_t when;
 	SFCODE *sizer;
 	SFCOMMENT sfcm;
 	char *cp,*getsfcode();
@@ -31,7 +32,8 @@ SFHEADER *sfh;
 		i,sfmaxamp(&sfm,i),sfmaxamploc(&sfm,i));
 		cp = getsfcode(sfh,SF_COMMENT);
 		if(sfmaxamptime(&sfm)) {
-			strcpy(date,ctime(&sfmaxamptime(&sfm))); 
+			when = sfmaxamptime(&sfm);
+			strcpy(date,ctime(&when));
 			printf("date=%s\n",date);
 		}
 	}

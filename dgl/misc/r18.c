@@ -49,7 +49,7 @@ char **argv;
 	register int ca, cb, cc, cd;
 	register int i, j, stripheader = 1, bug = 0, verbose = 0;
 	float output, scale = SCALE;
-	long int iout, minusmask = MINUSMASK;
+	int iout, minusmask = MINUSMASK;
 	int n, otty = isatty(1), fid = 0;
 	long scnt= 0;
 
@@ -95,7 +95,7 @@ char **argv;
 			if (bug)
 				printf("%o\t%d\t", iout, iout);
 			if (otty) 
-				printf("%d:(1)\t%f\n", scnt, output);
+				printf("%ld:(1)\t%f\n", scnt, output);
 			else 
 				putfloat(&output);
 			scnt++;
@@ -111,14 +111,14 @@ char **argv;
 			if (bug)
 				printf("%o\t%d\t", iout, iout);
 			if (otty) 
-				printf("%d:(2)\t%f\n", scnt, output);
+				printf("%ld:(2)\t%f\n", scnt, output);
 			else 
 				putfloat(&output);
 			scnt++;
 		}
 	}
 	if (!otty) flushfloat();
-	if (verbose) fprintf(stderr, "scnt=%d\n", scnt);
+	if (verbose) fprintf(stderr, "scnt=%ld\n", scnt);
 	exit(0);
 }
 

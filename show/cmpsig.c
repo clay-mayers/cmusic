@@ -199,12 +199,12 @@ ptext(n)
 {
 	register int i;
 
-	printf("%d:\t", n);
+	printf("%ld:\t", n);
 	for (i = 0; i < nfiles; i++) {
 		if (done[i])
 			printf("%f\t", inputs[i]);
 		else
-			printf("%f\t", 0);
+			printf("%f\t", 0.0);
 	}
 	printf("\n");
 }

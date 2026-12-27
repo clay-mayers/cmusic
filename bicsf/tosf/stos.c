@@ -70,7 +70,7 @@ stos()
 
 	sh = (short *) bufin;
 	if (end_b < 0) {
-	    while(scanf("%d",sh++) != EOF){
+	    while(scanf("%hd",sh++) != EOF){
 		if(sh >= (short *) (bufin + SF_BUFSIZE)) {
 			i = write(sfd,bufin,SF_BUFSIZE);
 			sh = (short *) bufin;
@@ -92,7 +92,7 @@ stos()
 	else {
 	    while(begin_b+SF_BUFSIZE < end_b){
 		for (sh= (short *) bufin;sh<(short *) (bufin+SF_BUFSIZE);)
-			if(scanf("%d",sh++)==EOF){
+			if(scanf("%hd",sh++)==EOF){
 				sh--;
 				i = write(sfd,bufin,(char *)sh-bufin);
 	    			if (i!=(char *)sh-bufin){
@@ -114,7 +114,7 @@ stos()
 	    }
 
 	    for (sh= (short *) bufin;sh<(short *) (bufin+end_b-begin_b);)
-		if(scanf("%d",sh++)==EOF){
+		if(scanf("%hd",sh++)==EOF){
 			sh--;
 			i = write(sfd,bufin,(char *)sh-bufin);
 	    		if (i!=(char *)sh-bufin){

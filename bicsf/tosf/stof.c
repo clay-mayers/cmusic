@@ -93,7 +93,7 @@ stof()
 
 	fl = (float *) bufout;
 	if (end_b < 0) {
-	    while(scanf("%d",&sho) != EOF){
+	    while(scanf("%hd",&sho) != EOF){
 		*fl++ = (float) (sho / 32767.0);
 		if(fl >= (float *) (bufout + SF_BUFSIZE)) {
 			i = write(sfd,bufout,SF_BUFSIZE);
@@ -116,7 +116,7 @@ stof()
 	    while(begin_b+SF_BUFSIZE < end_b){
 		for (fl= (float *) bufout;fl<(float *) (bufout+SF_BUFSIZE);
 				*fl++=(float) (sho/32767.0))
-			if(scanf("%d",&sho)==EOF){
+			if(scanf("%hd",&sho)==EOF){
 				i = write(sfd,bufout,(char *)fl-bufout);
 	    			if (i!=(char *)fl-bufout){
 		    			fprintf(stderr,
@@ -138,7 +138,7 @@ stof()
 
 	    for (fl= (float *) bufout;fl<(float *) (bufout+end_b-begin_b);
 				*fl++ = (float) (sho/32767.0))
-		if(scanf("%d",&sho)==EOF){
+		if(scanf("%hd",&sho)==EOF){
 			i = write(sfd,bufout,(char *)fl-bufout);
 	    		if (i!=(char *)fl-bufout){
 	    			fprintf(stderr,

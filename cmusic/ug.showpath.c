@@ -31,7 +31,7 @@ UGHEAD{
 	for( i = 0; i <= NLs; i++)
 	    fprintf(pp, "%.1f %.1f\n", Lx[i%NLs], Ly[i%NLs] ) ;
 	for( i = 0; i < Nchan; i++ )
-	    fprintf(pp, "%.1f %.1f\nS%d\n", Sx[i], Sy[i], i+1 ) ;
+	    fprintf(pp, "%.1f %.1f\nS%ld\n", Sx[i], Sy[i], i+1 ) ;
 	VAL(LASTX) = 0.0 ;
 	VAL(LASTY) = 0.0 ;
     }

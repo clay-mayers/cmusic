@@ -66,15 +66,15 @@ main(argc,argv,envp) int argc; char *argv[], **envp;{
 	       Verbose = 0; vflag++;
 	       break;
      case 'R': if((Srate = expr(++argv[i])) <= 0)
-		ERX1("CMUSIC: Illegal sampling rate (=%d)\n", Srate);
+		ERX1("CMUSIC: Illegal sampling rate (=%ld)\n", Srate);
 	       Rflag++; break;
      case 'B': if((Lblocks = expr(++argv[i])) <= 0)
-		ERX1("CMUSIC: Illegal blocklength (=%d)\n", Lblocks);
+		ERX1("CMUSIC: Illegal blocklength (=%ld)\n", Lblocks);
 	       Bflag++; break;
      case 'L': if((Lfuncs = expr(++argv[i])) <= 0)
-		ERX1("CMUSIC: Illegal function length (=%d)\n", Lfuncs); 
+		ERX1("CMUSIC: Illegal function length (=%ld)\n", Lfuncs); 
 	       Lflag++; break;
-     default: ERX1("CMUSIC: Unrecognized flag: '%c%\n", *argv[i]);
+     default: ERX1("CMUSIC: Unrecognized flag: '%c'\n", *argv[i]);
     }
     init();
 
@@ -111,10 +111,10 @@ main(argc,argv,envp) int argc; char *argv[], **envp;{
     }
     PROUT("\nSound duration = %.2fs", Endtime);
     if(Notify) ERR1("\nSound duration = %.2fs", Endtime);
-    PROUT(" (%d samples)\n", (long) (Endtime*Srate*Nchan));
-    if(Notify) ERR1(" (%d samples)\n", (long) (Endtime*Srate*Nchan));
-    PROUT("Realtime = %ds", tend-tbegin);
-    if(Notify) ERR1("Realtime = %ds", tend-tbegin);
+    PROUT(" (%ld samples)\n", (long) (Endtime*Srate*Nchan));
+    if(Notify) ERR1(" (%ld samples)\n", (long) (Endtime*Srate*Nchan));
+    PROUT("Realtime = %lds", tend-tbegin);
+    if(Notify) ERR1("Realtime = %lds", tend-tbegin);
     if(Endtime>0.)PROUT(", Realtime ratio = %.1f\n", (tend-tbegin)/Endtime);
     if(Notify) if(Endtime>0.)ERR1(", Realtime ratio = %.1f\n", (tend-tbegin)/Endtime);
     PROUT("Compute time = %.2fs", 
@@ -131,10 +131,10 @@ main(argc,argv,envp) int argc; char *argv[], **envp;{
     if(Notify) ERR1("  Maxecho, = %f",Maxecho);
     PROUT("  Maxreverb = %f\n",Maxreverb);
     if(Notify) ERR1("  Maxreverb = %f\n",Maxreverb);
-    if(Clipped)PROUT("CMUSIC: %d samples out of range\n",Clipped);
-    if(Notify) if(Clipped)ERR1("CMUSIC: %d samples out of range\n",Clipped);
-    if(Error)PROUT("\n*** CMUSIC: %d errors detected - no synthesis ***\n\n",Error);
-    if(Notify) if(Error)ERR1("\n*** CMUSIC: %d errors detected - no synthesis ***\n\n",Error);
+    if(Clipped)PROUT("CMUSIC: %ld samples out of range\n",Clipped);
+    if(Notify) if(Clipped)ERR1("CMUSIC: %ld samples out of range\n",Clipped);
+    if(Error)PROUT("\n*** CMUSIC: %ld errors detected - no synthesis ***\n\n",Error);
+    if(Notify) if(Error)ERR1("\n*** CMUSIC: %ld errors detected - no synthesis ***\n\n",Error);
 #ifdef CSOUND
     /* close any remaining open sound files */
     sfallclose();

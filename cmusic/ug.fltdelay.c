@@ -110,11 +110,11 @@ UGHEAD{
 		delay -= stiff;
 	}
 	if(delay > dlen ){
-	fprintf(stderr,"\nCMUSIC: fltdelay, delay = %d > %d\n",delay,dlen);
+	fprintf(stderr,"\nCMUSIC: fltdelay, delay = %ld > %ld\n",delay,dlen);
 	    exit(-1) ;
 	}
 	if(delay <= 0){
-	fprintf(stderr,"\nCMUSIC: fltdelay, delay = %d < 1\n",delay);
+	fprintf(stderr,"\nCMUSIC: fltdelay, delay = %ld < 1\n",delay);
 		exit(-1);
 	}
 	LVAL(DEL) = delay;
@@ -281,11 +281,11 @@ UGHEAD{
 			coef = VAL(COEF) = numer / denom;
 		}
 		if(delay > dlen ){
-	fprintf(stderr,"\nCMUSIC: fltdelay, delay = %d > %d\n",delay,dlen);
+	fprintf(stderr,"\nCMUSIC: fltdelay, delay = %ld > %ld\n",delay,dlen);
 		    exit(-1) ;
 		}
 		if(delay <= 0){
-	fprintf(stderr,"\nCMUSIC: fltdelay, delay = %d < 1\n",delay);
+	fprintf(stderr,"\nCMUSIC: fltdelay, delay = %ld < 1\n",delay);
 			exit(-1);
 		}
 		LVAL(DEL) = delay;

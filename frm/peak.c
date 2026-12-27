@@ -126,7 +126,7 @@ pstat()
 {
 	if (putout)
 		flushfloat();
-	fprintf(putout?stderr:stdout, "%d\t%f\n", 
+	fprintf(putout?stderr:stdout, "%ld\t%f\n", 
 		maxl,
 		dBpeak?(20.0*log10(max>0?max:-max)):(max));
 }

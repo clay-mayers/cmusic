@@ -20,7 +20,7 @@ main(narg,argv) int narg; char *argv[];
 	exit(-1);
     }
     while ( getfloat(&input) > 0){
-	if( fabs(input-last) > thresh) printf("%d %f\n",n,fabs(input-last));
+	if( fabs(input-last) > thresh) printf("%ld %f\n",n,fabs(input-last));
 	last = input;
 	n++;
     }

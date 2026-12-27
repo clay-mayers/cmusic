@@ -38,7 +38,7 @@ add_player(ps, cnt)
 	if (exprerr) pexprerr("add_player", ps[3], 1);
 # ifdef P_DEBUG
 	if (_Pdebug & ADD_PLAYER)
-		fprintf(stderr, "add_player: %s %d %d\n", ps[2], beg, expr(ps[4]));
+		fprintf(stderr, "add_player: %s %f %f\n", ps[2], beg, expr(ps[4]));
 # endif P_DEBUG
 
 	if ((hl = lookup(ps[2], AT_STR_CLASS)) != NULL) {

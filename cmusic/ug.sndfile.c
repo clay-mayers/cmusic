@@ -59,7 +59,7 @@ UGHEAD{
 		else sample1 = fsndi(sndptr, snum1+chan);
 	    }
 	    if (sferror&&(!jonty)){
-		fprintf(stderr, "sndfile1: error at sample %d %d:\t%f\n",
+		fprintf(stderr, "sndfile1: error at sample %ld %ld:\t%f\n",
 		snum1, chan, sample1);
 		jonty++;
 	    }
@@ -70,7 +70,7 @@ UGHEAD{
 		else snum2 = VAL(FSTART)*nchan;
 		if (snum2 != snum2o) sample2 = fsndi(sndptr, snum2+chan);
 		if (sferror&&!jonty){
-		    fprintf(stderr, "sndfile2: error at sample %d %d:\t%f\n",
+		    fprintf(stderr, "sndfile2: error at sample %ld %ld:\t%f\n",
 		    snum2, chan, sample2);
 		    jonty++;
 		}

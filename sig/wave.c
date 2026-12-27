@@ -105,7 +105,7 @@ main(argc, argv)
 		{
 		float output = 0.0;
 		if (otty)
-			printf("%d\t%f\n", ++nsamps, 0.0);
+			printf("%ld\t%f\n", ++nsamps, 0.0);
 		else
 			putfloat(&output);
 		}
@@ -125,7 +125,7 @@ sinewave(ns, a, fcsr)
 		{
 		output = a * sin(twopi * fcsr * i);
 		if (otty)
-			printf("%d:\t%f\n", i, output);
+			printf("%ld:\t%f\n", i, output);
 		else
 			putfloat(&output);
 		}
@@ -140,7 +140,7 @@ dc(ns, a)
 	for (i = 0; i < ns; i++)
 		{
 		if (otty)
-			printf("%d:\t%f\n", i, output);
+			printf("%ld:\t%f\n", i, output);
 		else
 			putfloat(&output);
 		}
@@ -158,7 +158,7 @@ squarewave(ns, a, fcsr)
 		inc += fcsr;
 		if (inc >= 1.0) inc = 0.0;
 		if (otty)
-			printf("%d:\t%f\n", i, output);
+			printf("%ld:\t%f\n", i, output);
 		else
 			putfloat(&output);
 		}
@@ -175,7 +175,7 @@ trianglewave(ns, a, fcsr)
 		{
 		output = a * inc;
 		if (otty)
-			printf("%d:\t%f\n", i, output);
+			printf("%ld:\t%f\n", i, output);
 		else
 			putfloat(&output);
 		if (up)
@@ -202,7 +202,7 @@ rampwave(ns, a, fcsr)
 		{
 		output = inc * a;
 		if (otty)
-			printf("%d:\t%f\n", i, output);
+			printf("%ld:\t%f\n", i, output);
 		else
 			putfloat(&output);
 		inc += fcsr;
@@ -218,7 +218,7 @@ impulse(ns, a, fcsr)
 	for (i = 0; i < ns; i++)
 		{
 		if (otty)
-			printf("%d:\t%f\n", i, output);
+			printf("%ld:\t%f\n", i, output);
 		else
 			putfloat(&output);
 		output = 0.0;
@@ -235,7 +235,7 @@ pulsetrain(ns, a, fcsr)
 		{
 		output = a * ((inc == 0.0) ? 1.0 : 0.0);
 		if (otty)
-			printf("%d:\t%f\n", i, output);
+			printf("%ld:\t%f\n", i, output);
 		else
 			putfloat(&output);
 		inc += fcsr;
@@ -254,7 +254,7 @@ whitenoise(ns, a, fcsr)
 		ran = rand();
 		output = a * (ran / divisor) - 1.0;
 		if (otty)
-			printf("%d:\t%f\n", i, output);
+			printf("%ld:\t%f\n", i, output);
 		else
 			putfloat(&output);
 		}

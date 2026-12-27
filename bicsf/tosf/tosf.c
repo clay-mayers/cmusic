@@ -82,7 +82,7 @@ main(argc, argv)
 	if (csrate != NULL)
 		sfsrate(&sfh) = sfexpr(csrate, 1.0); 
 	if (cmode != NULL)
-		sscanf(cmode,"%o",&mode);
+		sscanf(cmode,"%ho",&mode);
 	if (cbeg != NULL)
 		beg = sfexpr(cbeg, sfsrate(&sfh));
 	if (cend != NULL) {

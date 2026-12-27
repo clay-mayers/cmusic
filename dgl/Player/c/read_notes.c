@@ -75,7 +75,7 @@ strsav(buf, c)
 	}
 # ifdef P_DEBUG
 	if (cnt == 0 && _Pdebug & CYCLIST)
-		fprintf(stderr, "strsav: buf=%x\n", buf);
+		fprintf(stderr, "strsav: buf=%p\n", buf);
 # endif P_DEBUG
 	(*buf)[cnt++] = c;
 	return(cnt);

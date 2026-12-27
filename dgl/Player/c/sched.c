@@ -176,7 +176,7 @@ get_wait()
 	u_void = p->u_void;
 # ifdef P_DEBUG
 	if (_Pdebug & GC)
-		fprintf(stderr, "get_wait:i=%d\tp=%x\n", t_index, p);
+		fprintf(stderr, "get_wait:i=%d\tp=%p\n", t_index, p);
 # endif P_DEBUG
 	if (p != &tlist[t_index]) {	/* delete sub-list element */
 		o->u_next = p->u_next;	/* patch around it */
@@ -242,7 +242,7 @@ wu_clear(x)
 # ifdef P_DEBUG
 				if (_Pdebug & GC)
 					fprintf(stderr,
-					    "wu_clear:i=%d\tq=%x\n", i, q);
+					    "wu_clear:i=%d\tq=%p\n", i, q);
 # endif P_DEBUG
 			}
 		}

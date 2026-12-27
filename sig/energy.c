@@ -125,7 +125,7 @@ main(argc, argv)
 			skipcnt = skpsiz;
 			ave = sqrt(runave*winv);
 			if (omode){
-				printf("%dS\t(%fs)=\t%f\t",cnt,cnt*sinv,ave);
+				printf("%ldS\t(%fs)=\t%f\t",cnt,cnt*sinv,ave);
 				if (ave == 0.0)
 					printf("\n");
 				else

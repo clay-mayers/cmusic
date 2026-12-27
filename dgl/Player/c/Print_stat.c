@@ -20,7 +20,7 @@ Print_stat(fd, msg)
 # else P_FLOAT
 		1,
 # endif P_FLOAT
-		"%s:\tPlayer_stat=%d<",
+		"%s:\tPlayer_stat=%ld<",
 		msg, Player_stat);
 
 

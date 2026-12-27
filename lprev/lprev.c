@@ -241,7 +241,7 @@ long    offset;
 		}
 	}
 	if (clip != 0)
-		fprintf (stderr, "lprev: clip at sample %d\n", save + offset);
+		fprintf (stderr, "lprev: clip at sample %ld\n", save + offset);
 }
 
 int     ip,

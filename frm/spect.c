@@ -199,7 +199,7 @@ main( argc, argv ) int argc ; char *argv[] ; {
 	}
     }
     if ( N < w )
-	fprintf( stderr, "spect: warning--n (%d) < w (%d)\n", N, (int) w ) ;
+	fprintf( stderr, "spect: warning--n (%ld) < w (%d)\n", N, (int) w ) ;
     N2 = N>>1 ;
     if ( autoflag || Wflag ) {
 	if ( !xminflag )
@@ -228,7 +228,7 @@ main( argc, argv ) int argc ; char *argv[] ; {
  * write header to stdout
  */
     if ( !isatty(1) ) {
-	sprintf( chbuf,"%d",N) ;
+	sprintf( chbuf,"%ld",N) ;
 	addprop( stdin,"BlockSize", chbuf ) ;
 	addprop( stdin, H_SNDOUT_FORMAT, H_FLOATSAM ) ;    /* -of */
 	cpoheader( proplist, stdout ) ;
@@ -491,7 +491,7 @@ output( array, length, minfreq, maxfreq )
 	     ( obuf = (float *) malloc( niter*length*sizeof(float) ) ) == NULL
 	    ) {
 		fprintf( stderr,
-		    "spect: unable to obtain %d bytes for plot memory\n",
+		    "spect: unable to obtain %lu bytes for plot memory\n",
 			niter*length*sizeof(float)
 		) ;
 		exit( -1 ) ;
@@ -501,7 +501,7 @@ output( array, length, minfreq, maxfreq )
 		 ( peakmark = (int *) malloc( length*sizeof(int) ) ) == NULL
 		) {
 		    fprintf( stderr,
-			"spect: unable to obtain %d bytes for peak memory\n",
+			"spect: unable to obtain %lu bytes for peak memory\n",
 			    length*sizeof(float)
 		    ) ;
 		    exit( -1 ) ;
@@ -681,7 +681,7 @@ output( array, length, minfreq, maxfreq )
 
 		if ( lpspec ) {
 		    move( MX(xmin+.13*xrange), MY(ymin-.24*yrange) ) ;
-		    sprintf( svalue, "%d-pole Linear Prediction", npoles ) ;
+		    sprintf( svalue, "%ld-pole Linear Prediction", npoles ) ;
 		    label( svalue ) ;
 		}
 

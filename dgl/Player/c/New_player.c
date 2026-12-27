@@ -39,7 +39,7 @@ Player * New_player(proc, beg, dur, stat)
 	c = get_templ(proc);
 	if (c == NULL) {
 # ifdef P_FLOAT
-		fprintf(stderr, "New_player: no class template for %x\n", c);
+		fprintf(stderr, "New_player: no class template for %p\n", c);
 # else P_FLOAT
 		printf("New_player: no template\n");
 # endif P_FLOAT
@@ -66,7 +66,7 @@ Player * New_player(proc, beg, dur, stat)
 # else P_FLOAT
 		fprintf(1,
 # endif P_FLOAT
-			"New_player: %s, stat=%d, beg=%d, dur=%d, Now=%d\n",
+			"New_player: %s, stat=%d, beg=%f, dur=%f, Now=%f\n",
 				i->P_name, i->P_runstat, i->P_beg, i->P_dur, Now);	
 # endif P_DEBUG
 	return(i);

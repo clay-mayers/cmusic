@@ -19,11 +19,11 @@ main ()
 	signal(SIGINT, icatch); 
 	while (getfloat (&input) > 0)
 		cnt++;
-	printf ("%d\n", cnt);
+	printf ("%ld\n", cnt);
 }
 
 icatch()
 {
-	printf ("%d\n", cnt);
+	printf ("%ld\n", cnt);
 	exit(0);
 }

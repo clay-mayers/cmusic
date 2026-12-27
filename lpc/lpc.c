@@ -100,7 +100,7 @@ main(argc, argv)
 
 	for (ns=0; ns<begin; ns++){
 		if (getfloat(sbuf) <= 0){ 
-			fprintf(stderr,"lpc: only %d input samples\n",ns);
+			fprintf(stderr,"lpc: only %ld input samples\n",ns);
 			exit(1);
 		}
 	}

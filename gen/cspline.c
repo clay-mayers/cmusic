@@ -288,7 +288,7 @@ send () {
 
 	if (otty)
 		for (j = 0, i = ni - 1; i >= 0; i--)
-			printf ("%d:\t%f\n", j++, ibuf[i]);
+			printf ("%ld:\t%f\n", j++, ibuf[i]);
 	else {
 		for (i = ni - 1; i >= 0; i--)
 			putfloat (&ibuf[i]);

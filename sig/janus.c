@@ -57,7 +57,7 @@ main(argc, argv)
 
 	if ((cnt = setbufup(end)) != end)
 		{
-		fprintf(stderr, "janus: expected %d samples, but only got %d\n",
+		fprintf(stderr, "janus: expected %ld samples, but only got %ld\n",
 			end, cnt);
 		exit(1);
 		}
@@ -70,7 +70,7 @@ main(argc, argv)
 		else 
 			output = input;
 		if (otty) 
-			printf("%d:\t%f\n", cnt, output);
+			printf("%ld:\t%f\n", cnt, output);
 		else 
 			putfloat(&output);
 		cnt++;
@@ -80,7 +80,7 @@ main(argc, argv)
 		{
 		output = janend(input, end);
 		if (otty) 
-			printf("%d:\t%f\n", cnt++, output);
+			printf("%ld:\t%f\n", cnt++, output);
 		else 
 			putfloat(&output);
 		}
