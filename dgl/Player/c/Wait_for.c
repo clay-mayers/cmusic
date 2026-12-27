@@ -108,9 +108,10 @@ Unwait_for(proc)
 wf_clear(x)
 	Player *x;
 {
-	register struct wait_f *p;
+	register struct wait_f *p, *next;
 
-	for (p = wlist; p != NULL; p = p->f_next) {
+	for (p = wlist; p != NULL; p = next) {
+		next = p->f_next;
 		if (p->f_pp == x) {
 			/* patch around this on wlist */
 			if (p->f_last != NULL)

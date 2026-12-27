@@ -12,7 +12,7 @@ long foo;
 char *scpy();
 char *getpnum();
 char white[];
-#define YYDEBUG
+#define YYDEBUG 1
 #include <stdio.h>
 #include <ctype.h>
 #include "ymain.h"
@@ -556,27 +556,24 @@ obj	:  PNFIELD
 
 %%
 
-char *
-scpy(a)
-	int a;
-{
-	char *tmp;
-	int i, *p, len = 0; 
-	char **x;
+/* scpy - put the n strings that follow (7 at most) into one new string */
 
-	p = &a;		/* p points to head of args */
-	i = *p++;	/* p points to first string */
-	x = (char **) p;/* x points to first string */
-	while (i--) {
-		len += strlen(*x++);
-	}
+char *
+scpy(n, s1, s2, s3, s4, s5, s6, s7)
+	int n;
+	char *s1, *s2, *s3, *s4, *s5, *s6, *s7;
+{
+	char *tmp, *x[7];
+	int i, len = 0; 
+
+	x[0] = s1; x[1] = s2; x[2] = s3; x[3] = s4;
+	x[4] = s5; x[5] = s6; x[6] = s7;
+	for (i = 0; i < n; i++)
+		len += strlen(x[i]);
 	tmp = (char *) malloc(len+1);
-	i = a;
-	x = (char **) p;
 	*tmp = '\0';
-	while (i--) {
-		strcat(tmp, *x++);
-	}
+	for (i = 0; i < n; i++)
+		strcat(tmp, x[i]);
 	return(tmp);
 }
 

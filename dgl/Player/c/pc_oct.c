@@ -93,14 +93,9 @@ pc_oct(str, oct, ac_list, pc_doct, pc_dset)
 	if (pitchclass >= PITCHES) 
 		pitchclass -= PITCHES;
 	if (isdigit(*str)) {	/* absolute octave */
-		char *c, x;
-		for (c = str; isdigit(*c); c++) 
-			continue;
-		x = *c;
-		*c = '\0';
-		*oct = atof(str) - 4.0;	/* home octave is c4-b4 */
-		*c = x;
-		str = c;
+		*oct = atoi(str) - 4.0;	/* home octave is c4-b4 */
+		while (isdigit(*str)) 
+			str++;
 	}
 	if (*str == '-' || *str == '+') {	/* relative octave */
 		*pc_doct = *oct;

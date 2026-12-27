@@ -291,8 +291,8 @@ xeval(sample, arg_index, argc, argv)
 	}
 
 	ybuf[yi] = result;
-	xi = xi >= BUFSIZ ? 0 : ++xi;
-	yi = yi >= BUFSIZ ? 0 : ++yi;
+	xi = xi >= BUFSIZ - 1 ? 0 : xi + 1;
+	yi = yi >= BUFSIZ - 1 ? 0 : yi + 1;
 	return(result);
 }
 
@@ -318,12 +318,12 @@ xparse(sample, str)
 			    *e = NULL;
 			    if (type == 'x') {
 				    n = xi - atoi(samp);
-				    n = n > BUFSIZ ? n - BUFSIZ : n;
+				    n = n >= BUFSIZ ? n - BUFSIZ : n;
 				    n = n < 0 ? n + BUFSIZ : n;
 				    sample = xbuf[n]; 
 			    } else if (type == 'y') {
 				    n = yi - atoi(samp);
-				    n = n > BUFSIZ ? n - BUFSIZ : n;
+				    n = n >= BUFSIZ ? n - BUFSIZ : n;
 				    n = n < 0 ? n + BUFSIZ : n;
 				    sample = ybuf[n]; 
 			    }

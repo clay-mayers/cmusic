@@ -3,8 +3,13 @@
 #include <stdio.h>
 #include <carl/Player.h>
 #include <strings.h>
-#define CPP "/lib/cpp"
-#define CC "cc -c"
+#define CPP "/usr/bin/cpp -traditional"
+/* Players are K&R C; clang has to be told more than gcc to accept that */
+#ifdef __APPLE__
+#define CC "cc -std=c89 -w -Wno-error=int-conversion -Wno-return-mismatch -Wno-incompatible-function-pointer-types -c"
+#else
+#define CC "cc -std=gnu89 -w -c"
+#endif
 #define LD "cc "
 /* #define LD "ld -X /lib/crt0.o " */
 #define NM "nm -n"
@@ -37,7 +42,7 @@ int p_flag = 1;
 int r_flag;
 int no_cmus = 0;
 int globs;
-char *globstr = "-g ";
+char globstr[] = "-g ";
 char *defstrs[32];
 int	defcnt;
 char **symary;
@@ -53,13 +58,14 @@ main(argc, argv)
 	extern char *mktemp();
 	float input, output;
 	int cnt, cmpflg = 0;
-	char ch, *Ifile, *initc, *inito;
+	char ch, *Ifile, *initc, *inito = NULL;
+	static char tmpname[] = TMP;
 
 	if ((Ifile = (char *) malloc(strlen(TMP)+3)) == NULL) {
 		perror("malloc");
 		exit(1);
 	}
-	sprintf(Ifile, "%s%s", mktemp(TMP), ".c");
+	sprintf(Ifile, "%s%s", mktemp(tmpname), ".c");
 
 	while ((ch = crack(argc, argv, "NiPLOchprD|g|I|", 0)) != NULL) {
 		switch (ch) {
@@ -141,8 +147,10 @@ main(argc, argv)
 	if (!r_flag) {
 		if (p_flag) fprintf(stderr, "rm %s\n", initc);
 		unlink(initc);
-		if (p_flag) fprintf(stderr, "rm %s\n", inito);
-		unlink(inito);
+		if (inito != NULL) {
+			if (p_flag) fprintf(stderr, "rm %s\n", inito);
+			unlink(inito);
+		}
 	}
 	exit(0);
 }
@@ -224,7 +232,7 @@ Playery(mfile)
 	if (defcnt != 0) {
 		int	i;
 		for (i = 0; i < defcnt; i++)
-			sprintf(cpp, "%s %s ", cpp, defstrs[i]);
+			sprintf(cpp + strlen(cpp), " %s ", defstrs[i]);
 	}
 	/* /lib/cpp ${ofile} | ${PLAYERY} > ${rofile}.c */
 	sprintf(buf, "%s %s | %s %s > %s", cpp, mfile, PLAYERY, flags, cfile);
@@ -253,10 +261,9 @@ cc(cfile)
 	if (defcnt != 0) {
 		int	i;
 		for (i = 0; i < defcnt; i++)
-			sprintf(buf, "%s %s ", buf, defstrs[i]);
+			sprintf(buf + strlen(buf), " %s ", defstrs[i]);
 	}
-	sprintf(buf, "%s %s", buf, cfile);
-	sprintf(buf, "%s -o %s", buf, chsuf(cfile, DOToFILE));
+	sprintf(buf + strlen(buf), " %s -o %s", cfile, chsuf(cfile, DOToFILE));
 	if (p_flag) 
 		fprintf(stderr, "%s\n", buf);
 	if (system(buf)) {
@@ -270,34 +277,33 @@ char *
 Psymp(symbol)
 	char *symbol;
 {
-	char	*c,
-		*index();
-	char	name[128];
-	int	addr;
+	char	*c;
+	char	name[BUFSIZ];
 	char	type;
 
-	/* is it a main(), m_start() or m_ter() symbol? */
-	if ((c = index(symbol, '_')) != NULL) {
-		if (!strcmp(c+1, MAIN)) {
-			m_flag |= HASMAIN;
-			return(NULL);
-		} else if (!strcmp(c+1, M_START)) {
-			m_flag |= MSTART;
-			return(NULL);
-		} else if (!strcmp(c+1, M_TER)) {
-			m_flag |= MTER;
-			return(NULL);
-		}
-	}
-	/* is it a player initialization symbol? */
-	if (sscanf(symbol, "%x %c %s", &addr, &type, name) != 3)
+	/* the symbol comes last, after its address and type */
+	if (sscanf(symbol, "%*x %c %s", &type, name) != 2)
 		return(NULL);
+	c = symbol + strlen(symbol) - strlen(name);
+	if (*c == '_')		/* some systems put this before C names */
+		c++;
+	/* is it a main(), m_start() or m_ter() symbol? */
+	if (!strcmp(c, MAIN)) {
+		m_flag |= HASMAIN;
+		return(NULL);
+	} else if (!strcmp(c, M_START)) {
+		m_flag |= MSTART;
+		return(NULL);
+	} else if (!strcmp(c, M_TER)) {
+		m_flag |= MTER;
+		return(NULL);
+	}
 	/* is it a class template-stuffing routine? */
-	if (!strncmp("_PC_", name, 4))
-		return(c+1);
+	if (!strncmp("PC_", c, 3))
+		return(c);
 	/* is it a preset instance-stuffing routine? */
-	if (!strncmp("_PP_", name, 4))
-		return(c+1);
+	if (!strncmp("PP_", c, 3))
+		return(c);
 	return(NULL);
 }
 
@@ -335,7 +341,7 @@ mkinit(file)
 {
 	int i, j, k;
 	FILE *fp, *fopen();
-	static char *buf[13];
+	static char buf[BUFSIZ];
 	char *c;
 
 	strcpy(buf, file);

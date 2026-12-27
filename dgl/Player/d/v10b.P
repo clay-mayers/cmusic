@@ -1,4 +1,3 @@
-#include <math.h>
 
 /*
  * Player spaz can't seem to play with machine precision, but the

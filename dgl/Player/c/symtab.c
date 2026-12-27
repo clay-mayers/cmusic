@@ -68,11 +68,8 @@ init_symtab()
 addr_hash(addr)
 	register char *addr;
 {
-	register unsigned x;
-
-	(void) srand((int) addr);
-	x = rand() % HSIZE;
-	return(x);
+	/* not srand() and rand(): Players may be using those */
+	return((int) (((unsigned long) addr >> 4) % HSIZE));
 }
 
 /*
@@ -408,7 +405,7 @@ pr_symtab(ss)
 	if (ss == AT_CLASS || ss == AT_CYCLIST) {
 	    for (i = 0; i < HSIZE; i++) {
 		for (hl = ss->ss_hlist[i]; hl != NULL; hl = hl->hl_next) {
-		    fprintf(1, "%s[%d]:\t%p\t", ss->ss_name, i, hl->hl_sym);
+		    fprintf(stdout, "%s[%d]:\t%p\t", ss->ss_name, i, hl->hl_sym);
 		    pr_symval(ss, hl);
 		    hit++;
 		}
@@ -416,13 +413,13 @@ pr_symtab(ss)
 	} else {
 	    for (i = 0; i < HSIZE; i++) {
 		for (hl = ss->ss_hlist[i]; hl != NULL; hl = hl->hl_next) {
-		    fprintf(1, "%s[%d]:\t%s\t", ss->ss_name,  i, hl->hl_sym);
+		    fprintf(stdout, "%s[%d]:\t%s\t", ss->ss_name,  i, hl->hl_sym);
 		    pr_symval(ss, hl);
 		    hit++;
 		}
 	    }
 	}
-	fprintf(1, "symtab:hits=%d\n", hit);
+	fprintf(stdout, "symtab:hits=%d\n", hit);
 }
 
 pr_symval(ss, hl)
@@ -431,19 +428,19 @@ pr_symval(ss, hl)
 {
 	switch (ss->ss_type) {
 		case ST_CLASS:
-			fprintf(1, "%p\n", hl->hl_val.st_class);
+			fprintf(stdout, "%p\n", hl->hl_val.st_class);
 			break;
 		case ST_CYCLIST:
-			fprintf(1, "%p\n", hl->hl_val.st_cycl);
+			fprintf(stdout, "%p\n", hl->hl_val.st_cycl);
 			break;
 		case ST_CYCLABL:
-			fprintf(1, "%p\n", hl->hl_val.st_cycl);
+			fprintf(stdout, "%p\n", hl->hl_val.st_cycl);
 			break;
 		case ST_STR_CLASS:
-			fprintf(1, "%p\n", hl->hl_val.st_class);
+			fprintf(stdout, "%p\n", hl->hl_val.st_class);
 			break;
 		default:
-			fprintf(1, "install: invalid type=%d\n", ss->ss_type);
+			fprintf(stdout, "install: invalid type=%d\n", ss->ss_type);
 			break;
 	}
 }

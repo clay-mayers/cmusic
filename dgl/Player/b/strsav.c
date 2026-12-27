@@ -20,7 +20,7 @@ strsav(base, bufcnt, buflen, string)
 				    goto errout;
 		} else {
 			if ((*base = (char **) 
-				realloc(base, *buflen * sizeof(char *)))==NULL)
+				realloc(*base, *buflen * sizeof(char *)))==NULL)
 				    goto errout;
 		}
 	}

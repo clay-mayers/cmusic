@@ -47,7 +47,7 @@ main(argc, argv)
 
     maxp = max(px, py);
     maxp = max(maxp, pd);
-    if (maxp > NP)
+    if (maxp >= NP)
 	{
 	fprintf(stderr, "only %d P fields available, ... hog!", NP);
 	exit(1);
@@ -126,7 +126,7 @@ main(argc, argv)
 	if (i < 0) 	/* do bounds checking */
 	    { i = 0; lsav = line[i]; line[i] = '<'; }
 	else 
-	if (i > DOMAIN) 
+	if (i >= DOMAIN) 
 	    { i = DOMAIN - 1; lsav = line[i]; line[i] = '>'; }
 	else 
 	    { lsav = line[i]; line[i] = ch; } /* use first char of name */
@@ -282,5 +282,5 @@ sumline(line, n, sums, times, m, M)
 	if (i >= n) i = n-1;
 	for (j = i; j < n; j++)
 		if (line[j] == ' ') { line[j] = '+'; break; }
-	old = j;
+	old = j < n ? j : n - 1;
 	}

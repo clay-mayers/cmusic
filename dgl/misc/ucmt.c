@@ -97,7 +97,7 @@ fmt(fi, nest)
 		    *cp2 = '\n'; *(cp2+1) = NULL; /* wipe out ending '*''/' */
 		    if (nest) unnest(cp+2);
 	   	    printf("%s", (cp+2));
-		    fmt(fi);
+		    fmt(fi, nest);
 		    }
 		else
 		    {
@@ -124,7 +124,7 @@ fmt(fi, nest)
 	else
 	if (*cp == '/') 
 	    { if (strlen(++cp)>1) 
-		{ if (nest) unnest(cp); printf("%s", cp); fmt(fi); } }
+		{ if (nest) unnest(cp); printf("%s", cp); fmt(fi, nest); } }
 	}
 }
 

@@ -5,7 +5,7 @@ main(argc, argv)
 	int argc;
 	char **argv;
 {
-	float output, input, median = 0, scale = 1;
+	float output = 0, input, median = 0, scale = 1;
 	int otty = isatty(1);
 
 	if (isatty(0))

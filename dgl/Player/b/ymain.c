@@ -153,7 +153,7 @@ setup()
 			printf("\ti->P_runstat\t= %s;\n", vs[i].stat);
 		else
 			printf("\ti->P_runstat\t= %s;\n", "P_READY");
-		printf("\tset_wait(i, i->P_time);\n");
+		printf("\tset_wait(i, i->P_time, P_WU);\n");
 		printf("}\n");
 		j++;
 	}

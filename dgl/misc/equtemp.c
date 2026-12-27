@@ -28,7 +28,7 @@ main(argc, argv)
 				cdiff = tfrq - lfrq;
 				diff = (frq-lfrq)/cdiff; 
 				if (diff < .5 ) i--; 
-				c = *(pitch+(i % 12));
+				c = *(pitch+((i + 12) % 12));
 				printf("%d:\t%s%d\t%f\t", i+1, c, (i+9)/12, 
 					(440.0/16.0)*pow(2.0, i/12.0));
 				if (diff == 0 || diff == 1.0)

@@ -18,7 +18,7 @@ double Pitch(str)
  * Returns 1.0 'if expression ==' \fBRESTR\fP.
  */
 {
-	float oct;
+	float oct = 0.0;
 	register int pc;
 	float doct;
 	char dset = 0;

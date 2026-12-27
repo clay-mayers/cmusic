@@ -18,7 +18,7 @@ double Key(str)
  * Returns 1.0 'if expression ==' \fBRESTR\fP.
  */
 {
-	float oct, doct;
+	float oct = 0.0, doct;
 	char dset = 0;
 	register int pc = pc_oct(str, &oct, NULL, &doct, &dset);
 

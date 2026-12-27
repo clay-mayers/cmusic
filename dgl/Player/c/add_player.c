@@ -49,7 +49,7 @@ add_player(ps, cnt)
 			fprintf(stderr, "add_player: New_player failed\n");
 			Pexit(1);
 		}
-		y->P_pi = (char **) malloc((unsigned) sizeof(char *) * cnt + 1);
+		y->P_pi = (char **) malloc((unsigned) sizeof(char *) * (cnt + 1));
 		Hipn(y, cnt);
 		if (y->P_pi == NULL)
 			malerr("add_player", 1);
@@ -57,7 +57,7 @@ add_player(ps, cnt)
 			y->P_pi[i+1] = (char *) malloc((unsigned)
 				strlen(ps[i])+1);
 			if (y->P_pi[i+1] == NULL)
-				malerr("add_player");
+				malerr("add_player", 1);
 			(void) strcpy(y->P_pi[i+1], ps[i]);
 		}
 	} else {	/* search failed */

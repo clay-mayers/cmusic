@@ -49,7 +49,8 @@ double Oct_pts(nl)
 		return(1.0);	/* return something safe */
 	}
 	else if (h->hcl_np->cl_hold) {
-		frequency = Oct_pt(h->hcl_lastval);
+		c = h->hcl_lastval;
+		frequency = Oct_pt(c);
 		Player_stat |= P_HOLD_SET;
 	} else {
 		c = h->hcl_np->cl_datum;

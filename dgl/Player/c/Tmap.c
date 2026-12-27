@@ -5,7 +5,7 @@
 
 double Tmap(tempofun, time, abs_total_dur)
 	Function *tempofun;
-	double abs_total_dur;
+	double time, abs_total_dur;
 /*
  * Compute mapped time from tempo function.
  * .LP
@@ -40,7 +40,7 @@ double Tmap(tempofun, time, abs_total_dur)
 	i = f = time * fl / abs_total_dur; 
 	f -= floor(f);
 	t1 = tempofun->fyval[i];
-	if (i == fl)
+	if (i >= fl - 1)
 		t2 = t1;
 	else
 		t2 = tempofun->fyval[i + 1];

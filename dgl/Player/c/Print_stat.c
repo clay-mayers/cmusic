@@ -25,7 +25,7 @@ Print_stat(fd, msg)
 
 
 	for (i = 0; i < 32; i++) {
-		switch (Player_stat & 1 << i) {
+		switch (Player_stat & 1L << i) {
 			case 0:		 continue;
 			case P_STOP_SET: c = "P_STOP_SET"; break;
 			case P_REST_SET: c = "P_REST_SET"; break;
@@ -39,6 +39,11 @@ Print_stat(fd, msg)
 			case P_KEYSIG:	 c = "P_KEYSIG"; break;
 			case P_METRONOME:c = "P_METRONOME"; break;
 			case P_CHORD:	 c = "P_CHORD"; break;
+			case P_KILL_SET: c = "P_KILL_SET"; break;
+			case P_WAIT_FOR: c = "P_WAIT_FOR"; break;
+			case P_WAIT_UNTIL: c = "P_WAIT_UNTIL"; break;
+			case P_TER_SET:	 c = "P_TER_SET"; break;
+			default:	 continue;
 		}
 		fprintf(
 # ifdef P_FLOAT

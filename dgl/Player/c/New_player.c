@@ -57,7 +57,7 @@ Player * New_player(proc, beg, dur, stat)
 	if (Self != NULL)
 		Self->P_children++;
 	if (stat == P_READY)
-		set_wait(i, beg);
+		set_wait(i, beg, P_WU);
 
 # ifdef P_DEBUG
 	if (_Pdebug & D_NEW_PLAYER)

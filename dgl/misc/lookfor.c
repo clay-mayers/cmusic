@@ -155,6 +155,6 @@ char *cp;
 	asm("	movc5	$0,*4(ap),$0,8(ap),*4(ap)");
 # else vax
 	while (n > 0)
-		cp[n--] = NULL;
+		cp[--n] = NULL;
 # endif
 }

@@ -13,7 +13,7 @@ main(argc, argv)
     char ch;
     float input, srate = FDEFSR;
     float ub = 1.0, lb = -1.0;
-    if (isatty(0)) threshhelp();
+    if (isatty(0)) threshhelp(0);
 
     while ((ch = crack(argc, argv, "R|", 1)) != NULL) {
 	if (ch == 'R') { srate = expr(arg_option); break; }

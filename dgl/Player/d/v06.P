@@ -42,7 +42,6 @@
  * number, e.g., "5." equals "5.0".
  */
 
-#include <carl/defaults.h>
 
 Player bqop(0, HUGE)
 {

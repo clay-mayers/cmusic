@@ -24,7 +24,7 @@ Start(x)
 		i = x->P_runstat;
 		x->P_runstat = P_READY;
 		x->P_time = Now;
-		set_wait(x, Now);
+		set_wait(x, Now, P_WU);
 		return(i);
 	} else {
 		Player_stat |= P_NULL_PTR;

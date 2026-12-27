@@ -84,10 +84,14 @@ run_arbiter()
 				(*Print_notes)(p, Field_width, Precision);	/* call output routine */
 			if (p->P_runstat == P_RUNNING)
 				p->P_runstat = P_READY;	/* reset status */
-			else
+			else {
+				Self = (Player *) NULL;
 				Kill(p);	/* kill stunned Players now */
-		} else if (p->P_runstat == P_KILL)
+			}
+		} else if (p->P_runstat == P_KILL) {
+			Self = (Player *) NULL;
 			Kill(p);
+		}
 		Self = (Player *) NULL;
 	} while (1);
 }

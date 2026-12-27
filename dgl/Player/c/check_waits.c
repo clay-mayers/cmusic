@@ -16,10 +16,11 @@
 
 check_waits()
 {
-	register struct wait_f *p, *o;
+	register struct wait_f *p, *next;
 	register int	cnt = 0;
 
-	for (o = p = wlist; p != NULL; o = p, p = p->f_next) {
+	for (p = wlist; p != NULL; p = next) {
+		next = p->f_next;
 		if (p->f_pp->P_runstat > P_RUNNING)
 			continue;		/* skip unrunnable Players */
 		if ((p->f_proc)() == TRUE) {
@@ -29,7 +30,9 @@ check_waits()
 				if (p == wlist)
 					wlist = p->f_next;
 				else
-					o->f_next = p->f_next;
+					p->f_last->f_next = p->f_next;
+				if (p->f_next != NULL)
+					p->f_next->f_last = p->f_last;
 				free((char *) p);
 			}
 		}

@@ -11,7 +11,7 @@ ${PROG}:	${PROG}.o ${OBJS}
 		${CC}  ${PROG}.o ${OBJS} ${CFLAGS} ${LIBS} -o ${PROG}
 
 ${PROG}.o:	${PROG}.c
-		${CC} -c -DPLAYERY=\"${DESTDIR}/Playery\" ${PROG}.c ${CFLAGS}
+		${CC} -c -DPLAYERY=\"Playery\" ${PROG}.c ${CFLAGS}
 
 
 install:	${PROG}

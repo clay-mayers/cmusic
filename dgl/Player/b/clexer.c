@@ -26,7 +26,7 @@ clexer()
 	struct trans *curtrnsptr;
 
 	tokenstr = str;
-	class = ascii[(c = getchar())]; /* get character classification */
+	class = (c = getchar()) == EOF ? '\0' : ascii[c]; /* get character classification */
 	if (c == '\n')
 		linecnt++;
 	*tokenstr++ = c;
@@ -39,7 +39,7 @@ clexer()
 			if (*transchr == class) {
 				if (bug) printf("%d:%c ",curstate,c);
 				curstate = curtrnsptr->nxtstate;
-				class = ascii[(c = getchar())]; /* get next */
+				class = (c = getchar()) == EOF ? '\0' : ascii[c]; /* get next */
 				*tokenstr++ = c;
 				curtrnsptr = statab[curstate].trnsptr;
 				if ((transchr = curtrnsptr->transchr) == NULL)

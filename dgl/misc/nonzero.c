@@ -5,7 +5,7 @@
 main(argc, argv)
 	int argc; char **argv;
 {
-    long int i;
+    long int i = 0;
     int omode = isatty(1);
     char ch;
     float input;

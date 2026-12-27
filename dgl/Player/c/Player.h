@@ -264,6 +264,8 @@ extern double   Dur_time ();
 extern double   End_time ();
 extern double   Scale[];
 extern double   Tempo ();
+extern double   Tmap ();
+extern double   Get_ter_time ();
 extern double   P ();
 extern char    *Ps ();
 extern char    *Pp ();

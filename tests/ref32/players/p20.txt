@@ -1,0 +1,4 @@
+note,  0.000, child,  1.000;
+note,  1.000, child,  0.500;
+note,  1.500, child,  0.500;
+note,  2.000, child,  1.000;

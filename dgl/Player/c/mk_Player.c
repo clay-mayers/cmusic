@@ -75,8 +75,19 @@ append_Player(ctempl, p)
 umk_Player(x)
 	Player *x;
 {
+	register struct hlist *hl;
+	register Player *p;
+	register int i;
+
 	if (x == NULL)
 		return(-1);
+	/* its children must not refer to it any more */
+	if ((AT_CLASS)->ss_hlist != NULL)
+		for (i = 0; i < HSIZE; i++)
+			for (hl = (AT_CLASS)->ss_hlist[i]; hl != NULL; hl = hl->hl_next)
+				for (p = hl->hl_val.st_class; p != NULL; p = p->P_next)
+					if (p->P_caller == x)
+						p->P_caller = NULL;
 	if (x->P_last != NULL)
 		x->P_last->P_next = x->P_next;
 	if (x->P_next != NULL)

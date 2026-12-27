@@ -163,7 +163,7 @@ main(argc, argv)
 		}
 again:		switch (seq) {
 			case NAME:
-				if (who >= SCHEDLEN) {
+				if (who >= SCHEDLEN - 1) {
 					fprintf(stderr, 
 						"too many participants!\n");
 					exit(1);

@@ -28,14 +28,21 @@ Kill(x)
 		return(-1);
 	if (x->P_runstat == P_KILLED)	/* already killed? */
 		return(-1);	/* "I regret that I have but one life..." */
+	if (x == Self) {
+		/* it is still running: run_arbiter() kills it on return */
+		if (x->P_runstat == P_KILL)
+			return(-1);
+		x->P_runstat = P_KILL;
+		return(0);
+	}
 	x->P_runstat = P_KILLED;
 	if (x->P_caller != NULL) {
 		if (x->P_caller->P_child_wait == EACH_CHILD)
-			set_wait(x->P_caller, Now);
+			set_wait(x->P_caller, Now, P_WU);
 		if (--x->P_caller->P_children == 0) {
 			if (x->P_caller->P_child_wait == ALL_CHILDREN) {
 				x->P_caller->P_time = Now;
-				set_wait(x->P_caller, Now);
+				set_wait(x->P_caller, Now, P_WU);
 			}
 			x->P_caller->P_child_wait = 0;
 		}

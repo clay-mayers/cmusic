@@ -22,21 +22,25 @@ double Rhythm(str)
 {
 	extern double do_rhy();
 	extern char *index();
-	char *c, *d, save;
+	extern char *savestr();
+	char *c, *d, *copy;
 	double sum = 0.0;
 
 	Player_stat &= ~P_EXPR_ERR;
-	for (c = str, d = index(c, '+'); d != '\0'; d = index(c, '+')) {
-		save = *d;
+	/* do_rhy() writes in it too, and str may be a constant */
+	if ((copy = savestr(str)) == NULL)
+		malerr("Rhythm", 1);
+	for (c = copy, d = index(c, '+'); d != '\0'; d = index(c, '+')) {
 		*d = '\0';
 		sum += do_rhy(c);
-		*d = save;
 		c = d + 1;
 		if (*c == '\0') {
 			Player_stat |= P_EXPR_ERR;
+			free(copy);
 			return(1.0);	/* return something safe */
 		}
 	}
 	sum += do_rhy(c);
+	free(copy);
 	return(sum);
 }

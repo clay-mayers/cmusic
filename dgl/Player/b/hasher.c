@@ -19,12 +19,13 @@ char *strcopy(s)		/* invent and copy a string */
 
 clear_hash()		/* clear hash table */
 {
-	struct nlist *np;
+	struct nlist *np, *next;
 	short i;
 
 
 	for (i = 0; i < HASHSIZE; i++) {
-		for (np = hashtab[i]; np != NULL; np = np->next) {
+		for (np = hashtab[i]; np != NULL; np = next) {
+			next = np->next;
 			free(np);
 		}
 		hashtab[i] = NULL;

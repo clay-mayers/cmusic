@@ -17,7 +17,7 @@ read_stdin(_x)
 	extern char *CoerceToPname;
 	static char *line;
 	static int cnt;
-	register double beg;
+	register double beg = 0.0;
 	register int done = 0;
 
 	do {
@@ -58,6 +58,7 @@ read_stdin(_x)
 
 }
 
+double
 Get_ter_time()
 {
 	return P_ter_time;

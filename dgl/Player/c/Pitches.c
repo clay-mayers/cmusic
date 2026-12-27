@@ -54,7 +54,8 @@ double Pitches(nl)
 		return(1.0);	/* return something safe */
 	}
 	else if (h->hcl_np->cl_hold) {
-		rtn = pc_oct(h->hcl_lastval, &h->hcl_oct, &h->hcl_aclist,
+		c = h->hcl_lastval;
+		rtn = pc_oct(c, &h->hcl_oct, &h->hcl_aclist,
 			&doct, &dset);
 		Player_stat |= P_HOLD_SET;
 	} else {

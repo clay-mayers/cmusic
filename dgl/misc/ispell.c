@@ -10,9 +10,9 @@ main(argc, argv)
 	int argc; char **argv;
 {
     FILE *popen(), *pp, *pq;
-    char cmd[1024], words[NWORDS][WORDLEN], *cn, tmp[128], tmp1[128], 
+    char cmd[1024], words[NWORDS][WORDLEN], *cn, tmp[1024], tmp1[128], 
 	*rindex(), *c, *d;
-    char *file[64], *tname = "tempXXXXXX";
+    char file[1024], *tname = "tempXXXXXX";
     int i=0, nwds=0, pos=0;
 
     if (argc < 2 ) 
@@ -37,7 +37,8 @@ again:
 	{
 	cn = rindex(tmp, '\n');
 	*cn = NULL;
-	strcpy(words[i++], tmp);
+	words[i][WORDLEN-1] = '\0';
+	strncpy(words[i++], tmp, WORDLEN-1);
 	if (i >= NWORDS)
 	    {
 	    fprintf(stderr, "ispell: too many misspelled words!\n%s", 
@@ -122,7 +123,7 @@ again:
 	    case 's':
 		{
     		char *tmpnam;
-		tmpnam = (char *) malloc(strlen(tname));
+		tmpnam = (char *) malloc(strlen(tname)+1);
 		strcpy(tmpnam, tname);
 		mktemp(tmpnam);
 		sprintf(cmd, "sed \"%s\" %s > %s", 

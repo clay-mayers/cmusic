@@ -39,9 +39,7 @@ double Oct_pt(str)
 		Player_stat |= P_EXPR_ERR;
 		return(-1);
 	}
-	*pit = '\0';
-	octave = atof(str) - 4.0;
-	*pit = '.';
+	octave = atoi(str) - 4.0;	/* stops at the '.' */
 	pitch = atof(pit) * 100;
 	rtn = Scale[0] * (pow(2.0, pitch / 12.0) * pow(2.0, octave));
 
