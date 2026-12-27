@@ -44,7 +44,8 @@ char *
 getsymbol(str)
 	char *str;
 {
-	char buf[BUFSIZ], *h, *c = buf;
+	static char buf[BUFSIZ];	/* returned to caller */
+	char *h, *c = buf;
 	static char *save;
 	short ignore = 0, cnt = 0;
 

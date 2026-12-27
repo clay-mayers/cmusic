@@ -26,7 +26,7 @@
 #	define P_TYPE double
 #	define ZERO 0.0
 # else P_FLOAT
-# 	define NULL 0
+/*# 	define NULL 0*/
 # 	define Forever -1
 #	define P_TYPE long
 #	define ZERO 0
@@ -217,9 +217,9 @@ struct wait_f
 
 extern long	Field_width, Precision;
 extern double Scale[];
-extern char    *malloc ();
+/*extern char    *malloc ();
 extern char    *calloc ();
-extern char    *realloc ();
+extern char    *realloc ();*/
 extern long     _Pdebug;
 extern int	Realtime;	/* if TRUE, run_arbiter() will sleep */
 /* set by Rhythms, Pitches, Numbers, Strings and friends */

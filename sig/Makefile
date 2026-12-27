@@ -7,8 +7,9 @@
 # (ie. /usr/local/gfortran/lib or the default lib directories)
 
 DESTDIR =	../bin
+include ../fortran.mk
 CFLAGS =	-O -I../include
-LIBS =		../lib/libcarl.a ../lib/libieee.a -L/usr/local/gfortran/lib -lgfortran  -lm
+LIBS =		../lib/libcarl.a ../lib/libieee.a -L${GFORTLIB} -lgfortran  -lm
 OBJS =
 
 all:		derivative energy envanal envelope fftanal janus \

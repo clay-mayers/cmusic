@@ -41,20 +41,20 @@ main(argc,argv,envp) int argc; char *argv[], **envp;{
 	Infilename = 
 	    strcpy(calloc(strlen(argv[argc-1])+1, sizeof(char)), argv[argc-1]);
     }
-#ifdef linux
     /*
-     * the cpp in linux behaves as an ANSI preprocessor which puts spaces
-     * before and after macro variables, this breaks some of the cmusic
-     * macros such as SAW(num) used for SAWTOOTH(func) because the expression
-     * evaluator does not seem to handle spaces.
-     * if the traditional flag of cpp goes away, we should think of
-     * a better fix like fixing the macros or better fixing the expression
-     * evaluator or syntax of cmusic. Perhaps by then the cmusic syntax
-     * is parsed by yacc
+     * An ANSI preprocessor puts spaces before and after macro arguments,
+     * which breaks some of the cmusic macros such as SAW(num): the
+     * expression evaluator does not handle spaces. -traditional doesn't.
      */
-    Infile = popen("/usr/bin/cpp -traditional | cat -s","r");
+#ifdef __APPLE__
+    /*
+     * Apple's cpp adds them even with -traditional: with BA defined as 5,
+     * BA-1 becomes "5 -1", which is two values. Use the GNU cpp that comes
+     * with Homebrew's gcc if there is one, or the one named in CMUSIC_CPP.
+     */
+    Infile = popen("c=${CMUSIC_CPP:-$(ls /opt/homebrew/bin/cpp-[0-9]* /usr/local/bin/cpp-[0-9]* 2>/dev/null | tail -1)}; ${c:-/usr/bin/cpp} -traditional | cat -s","r");
 #else
-    Infile = popen("/usr/bin/cpp | cat -s","r");
+    Infile = popen("/usr/bin/cpp -traditional | cat -s","r");
 #endif
     for(i = 1; i < argc; i++)if(*argv[i] == '-')switch(*(++argv[i])){
      case 'v': if(!vflag)Verbose = *(++argv[i])=='-'?0:1; vflag++; break;

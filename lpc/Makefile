@@ -4,8 +4,9 @@
 PROG =		lpc
 
 DESTDIR =	../bin
+include ../fortran.mk
 CFLAGS =	-O -I../include 
-LIBS =		-L../lib -lcarl -lieee -L/usr/local/gfortran/lib -lgfortran -lm
+LIBS =		-L../lib -lcarl -lieee -L${GFORTLIB} -lgfortran -lm
 OBJS =
 
 ${PROG}:	${PROG}.o ${OBJS}

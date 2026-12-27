@@ -19,7 +19,6 @@ Function *Gen(cmd)
  * Default type is 'H_MONO_IN_X'.
  */
 {
-	extern char		*strcpy();
 	extern FILE 		*popen(); 
 	extern Function		*getgenfunc();
 	register FILE 		*pp;

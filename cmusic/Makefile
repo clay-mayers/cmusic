@@ -39,9 +39,9 @@ mm.ins.o mm.synth.o  ug.test.o: $(MMHEAD) $(UGHEAD)
 
 $(SUBMAINS) : 	$(MMHEAD)
 
-$(UGS) : 	$(UGHEAD)
+$(UGS) : 	$(UGHEAD) $(MMHEAD)
 
-$(SUBS) :
+$(SUBS) : 	$(MMHEAD)
 
 install:	${PROG}
 		cp ${PROG} ${DESTDIR}

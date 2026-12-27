@@ -25,7 +25,6 @@ add_player(ps, cnt)
 	register char **ps;
 	register int cnt;
 {
-	extern char *strcpy();
 	register int i;
 	register double beg, dur; 
 	register struct hlist *hl;

@@ -24,7 +24,7 @@ Playery:
 	cd b; make
 
 ${INCLUDE}/Player.h: c/Player.h
-	cd c; cp Player.h ${INCLUDE}
+	cp c/Player.h ${INCLUDE}
 
 Player:
 	cd a; make 

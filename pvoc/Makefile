@@ -9,13 +9,14 @@
 PROG =		pvoc
 
 DESTDIR =	../bin
+include ../fortran.mk
 CFLAGS =	-O -I../include
-LIBS =		../lib/libcarl.a  ../lib/libieee.a -L/usr/local/gfortran/lib -lgfortran  -lm
+LIBS =		../lib/libcarl.a  ../lib/libieee.a -L${GFORTLIB} -lgfortran  -lm
 OBJS =		kaiser.f
 FC = gfortran
 
 ${PROG}:	${PROG}.o ${OBJS}
-		${FC} kaiser.f -c -o kaiser.o
+		${FC} kaiser.f -c -o kaiser.o -std=legacy
 		${CC} ${CFLAGS} ${PROG}.o kaiser.o ${LIBS} -o ${PROG}
 
 install:	${PROG}

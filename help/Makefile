@@ -19,7 +19,7 @@ SRCDIR =	..
 HELPDIRS =	cmusic compose csound filters graphics lib \
 		siganal siggens sigproc
 
-CLFLAGS =	-Wno-comment -O -DHELP_DIR=\"${HELPDIR}\" -Dhelppath=\"${DESTDIR}/${PROG}\"
+CLFLAGS =	-std=c89 -Wno-comment -O -DHELP_DIR=\"${HELPDIR}\" -Dhelppath=\"${DESTDIR}/${PROG}\"
 
 ${PROG}:	${PROG}.c ${OBJS}
 		${CC} ${PROG}.c ${OBJS} ${CLFLAGS} ${LIBS} -o ${PROG}

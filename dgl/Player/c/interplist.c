@@ -47,7 +47,6 @@ interplist(h, label)
 	register struct headcl_hcl *h;
 	register char *label; 
 {
-	extern char *strcpy();
 	extern struct clist_cl *newnod();
 	register struct headcl_hcl *ih;
 	register struct clist_cl *x, *y = NULL; 

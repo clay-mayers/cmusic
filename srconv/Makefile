@@ -4,10 +4,11 @@
 DESTDIR =	../bin
 LIBDIR =	../lib
 DEBUG =
+include ../fortran.mk
 CFLAGS =	-O ${DEBUG} -I../include
 LFLAGS =	${DEBUG}
 OBJS =
-LIBS =		 ../lib/libcarl.a ../lib/libieee.a -L/usr/local/gfortran/lib -lgfortran   -lm
+LIBS =		 ../lib/libcarl.a ../lib/libieee.a -L${GFORTLIB} -lgfortran   -lm
 
 all:		convert srconv
 

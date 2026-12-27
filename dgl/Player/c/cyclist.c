@@ -91,7 +91,6 @@ notlnk(h, str, andflag)
 	register char *str;
 	int andflag;
 {
-	extern char		*strcpy();
 	extern char		*index();
 	extern struct clist_cl 	*newnod(), 
 				*interplist();

@@ -2,6 +2,7 @@
 # prepared by Victor Lazzarini, 2009
 
 DESTDIR =	../bin
+include ../fortran.mk
 CFLAGS =	-O -I../include
 LIBS =		../lib/libcarl.a -lm
 
@@ -13,7 +14,7 @@ filter: filter.o
 	cc -O filter.o ${LIBS} -o filter
 
 convolve: convolve.o
-	cc -O convolve.o ${LIBS} -L/usr/local/gfortran/lib -lgfortran ../lib/libieee.a -lm -o convolve
+	cc -O convolve.o ${LIBS} ../lib/libieee.a -L${GFORTLIB} -lgfortran -lm -o convolve
 
 install: all
 	install filter ${DESTDIR}

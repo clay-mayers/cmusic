@@ -3,9 +3,9 @@
 
 # This links to libiee, which requires gfortran to be
 # installed 
-# gfortran lib location defaults to /usr/local/gfortran/lib
+# gfortran lib location is found by ../fortran.mk
 
-GFORTLIB = /usr/local/gfortran/lib
+include ../fortran.mk
 DESTDIR =	../bin
 CFLAGS =	-O -I../include
 FFLAGS =	-w
