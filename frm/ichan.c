@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include <stdio.h>
+#include <carl/carl.h>
 
 #define MAXCHAN 4
 #define ERR(msg) {fprintf(stderr,msg); exit(-1);}
@@ -33,12 +34,11 @@ main(argc, argv) int argc; char *argv[]; {
     for(i = 0; i < nchan; i++)
 	if( pipe( &fdi[i][0] ) < 0) ERR("ichan: pipe overflow\n");
 
-	if( !isatty(1) )while(1){
-	    for(i = 0; i < nchan; i++)
-	     data = fread( &frame[i], sizeof(float), 1, pipe_out[i] ); 
-	    if (data) fwrite( &frame[0], sizeof(float), nchan, stdout );
-		else exit(0);
-	}
+/*
+ *   read the header, if any, before forking, so that it is not taken for
+ *   sound and the process that writes stdout can pass it on
+ */
+    if ( !isatty(0) ) getheader(stdin);
 /*
    processing children read stdin, which are connected to process input
 */
@@ -49,9 +49,9 @@ main(argc, argv) int argc; char *argv[]; {
 	close( fdi[i][0] );
     /* execute processes */
 	if(argc == 3)
-	    execlp( "/bin/csh", "csh", "-c", argv[2], 0);
+	    execlp( "/bin/csh", "csh", "-c", argv[2], (char *) 0);
 	else
-	    execlp( "/bin/csh", "csh", "-c", argv[i+2], 0);
+	    execlp( "/bin/csh", "csh", "-c", argv[i+2], (char *) 0);
 
 	ERR("ichan: We NEVER come here!");
     }
@@ -65,7 +65,7 @@ main(argc, argv) int argc; char *argv[]; {
 	    ERR("ichan: fdopen failed\n");
     }
 
-    if( !isatty(0) ) while( fread( &frame[0], sizeof(float), nchan, stdin ) ){
+    if( !isatty(0) ) while( fgetfbuf( &frame[0], nchan, stdin ) == nchan ){
 	for( i = 0; i < nchan; i++ )
 	    if( !fwrite( &frame[i], sizeof(float), 1, pipe_in[i] ) )
 		ERR("ichan: unable to write process input pipes\n");

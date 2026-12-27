@@ -54,17 +54,17 @@ wprop(p, iop)
 
 	if (p->propname == NULL || p->propval == NULL)
 		return(-1);
-	for (c = p->propname; *c != NULL; c++) {
+	for (c = p->propname; *c != '\0'; c++) {
 		if (putfc(*c, iop) != sizeof(char))
 			return(-1);
 	}
-	if (putfc(NULL, iop) != sizeof(char))
+	if (putfc('\0', iop) != sizeof(char))
 		return(-1);
-	for (c = p->propval; *c != NULL; c++) {
+	for (c = p->propval; *c != '\0'; c++) {
 		if (putfc(*c, iop) != sizeof(char))
 			return(-1);
 	}
-	if (putfc(NULL, iop) != sizeof(char))
+	if (putfc('\0', iop) != sizeof(char))
 		return(-1);
 	return(0);
 }

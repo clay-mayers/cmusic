@@ -80,6 +80,7 @@ generator(){
     pop = popen(gencmd, "r");
     for(f=fp->f_vals,j=0; j<((int)fp->f_len); j++,f++)
 	fgetfloat(f, pop);
+    forgetheader(pop);
     if(j = pclose(pop)) {
 	Error++;
      }

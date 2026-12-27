@@ -15,43 +15,30 @@
  */
 
 putfc(ch, iop)
-	char ch;
+	int ch;		/* int, so that EOF differs from every char */
 	FILE *iop;
 {
-	register char *c;
 	register struct fltbuf *fbp;
+	register char *p;
 
 	fbp = &fb[fileno(iop)];
-	if (fbp->gpflt == 0) {
-		if (finitbuf(iop))
-			return(-1);
-	}
-	c = (char *) fbp->fbuf;
+	if (finitbuf(iop))
+		return(-1);
 
-	if (ch == EOF) {	/* end of header, allign for samples */
-		register int i;
-		register char *p;
-
-		if ((p = getprop(iop, H_FORMAT))!=NULL){
+	if (ch == EOF) {	/* end of header, align for samples */
+		if ((p = getprop(iop, H_FORMAT)) != NULL) {
 		    if (!strcmp(p, H_FLOATSAM))
 			fbp->ssize = sizeof(float);
 		    else 
 			fbp->ssize = sizeof(short);
 		}
-
-		for (	i = fbp->ssize - fbp->cpos % fbp->ssize; 
-			i != fbp->ssize && i > 0; 
-			i--)
-				c[fbp->cpos++] = '\0';
-	} else
-		c[fbp->cpos++] = ch;
-
-	fbp->pos = fbp->cpos / fbp->ssize;
-	if (fbp->cpos >= P_BUFSIZE) {
-		fbp->n = write(fileno(iop), fbp->fbuf, P_BUFSIZE);
-		fbp->pos = fbp->cpos = 0;
-		if (fbp->n <= 0)
-			return(fbp->n); 
+		for ( ; fbp->cpos % fbp->ssize != 0; fbp->cpos++)
+			if (putc('\0', iop) == EOF)
+				return(-1);
+	} else {
+		if (putc(ch, iop) == EOF)
+			return(-1);
+		fbp->cpos++;
 	}
 	return(sizeof(char));
 }

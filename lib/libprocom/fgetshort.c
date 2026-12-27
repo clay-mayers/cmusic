@@ -27,27 +27,11 @@ fgetshort(sp, iop)
 	short *sp;
 	FILE *iop;
 {
-	register struct fltbuf *fbp;
-	register short *sx;
+	register int n;
 
-	fbp = &fb[fileno(iop)];			/* get fid buffer pointer */
-	if (fbp->gpflt == 0) {			/* first time? */
-		set_sample_size(sizeof(short));
-		if (finitbuf(iop))		/* setup buffer */
-			return(-1);
-		if (!fbp->prop) 		/* go get header */
-			getheader(iop);
-	}
-
-	if (fbp->pos >= fbp->n) {	/* get shortsam */
-		if ((fbp->n = read(fileno(iop),(char *)fbp->fbuf,P_BUFSIZE))<=0)
-			return(fbp->n);
-		fbp->pos = 0;
-		fbp->n /= fbp->ssize;
-	}
-
-	sx = (short *) fbp->fbuf;
-	*sp = sx[fbp->pos++];		/* copy out of buffer */
-
-	return(fbp->ssize);		/* success */
+	if (ginit(iop, sizeof(short)))
+		return(-1);
+	if ((n = getbytes((char *) sp, sizeof(short), 1, iop)) <= 0)
+		return(n);
+	return(sizeof(short));		/* success */
 }

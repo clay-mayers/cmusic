@@ -11,30 +11,21 @@ fgetsample(xp, iop)
 	FILE *iop;
 {
 	register struct fltbuf *fbp;
+	register int n;
+	float f;
+	short s;
 
 	fbp = &fb[fileno(iop)];			/* get fid buffer pointer */
-	if (fbp->gpflt == 0) {			/* first time? */
-		set_sample_size(sizeof(float));
-		if (finitbuf(iop))		/* setup buffer */
-			return(-1);
-		if (!fbp->prop) 		/* go get header */
-			getheader(iop);
+	if (ginit(iop, sizeof(float)))
+		return(-1);
+	if (fbp->ssize == sizeof(float)) {
+		if ((n = getbytes((char *) &f, sizeof(float), 1, iop)) <= 0)
+			return(n);
+		*xp = f;
+	} else {
+		if ((n = getbytes((char *) &s, sizeof(short), 1, iop)) <= 0)
+			return(n);
+		*xp = (float) s / 32767.0;
 	}
-
-	if (fbp->pos >= fbp->n) {	/* get floatsam */
-		if ((fbp->n = read(fileno(iop),(char *)fbp->fbuf,P_BUFSIZE))<=0)
-			return(fbp->n);
-		fbp->pos = 0;
-		fbp->n /= fbp->ssize;
-	}
-
-
-	if (fbp->ssize == sizeof(float))
-		*xp = fbp->fbuf[fbp->pos++];
-	else {
-		register short *sx = (short *) fbp->fbuf;
-		*xp = (float) sx[fbp->pos++] / 32767.0;
-	}
-
 	return(fbp->ssize);		/* success */
 }

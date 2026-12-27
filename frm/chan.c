@@ -14,6 +14,7 @@
 */
 
 #include <stdio.h>
+#include <unistd.h>
 #include <carl/carl.h>
 
 #define MAXCHAN 4
@@ -40,6 +41,11 @@ main(argc, argv) int argc; char *argv[];
     for (i = 0; i < nchan; i++)
 	if ( pipe( &fdi[i][0] ) < 0 || pipe( &fdo[i][0] ) < 0)
 	    ERR("chan: pipe overflow\n");
+/*
+ *   read the header, if any, before forking, so that it is not taken for
+ *   sound and the process that writes stdout can pass it on
+ */
+    if ( !isatty(0) ) getheader(stdin);
 /* 
  *   spouse process which reads output pipes, remuxes, and writes on stdout
  */
@@ -56,7 +62,7 @@ main(argc, argv) int argc; char *argv[];
 		    for (i = 0; i < nchan; i++)
 			data = fread(&frame[i], sizeof(float), 1, pipe_out[i]);
 		    if (data > 0) 
-			fwrite( &frame[0], sizeof(float), nchan, stdout );
+			fputfbuf( &frame[0], nchan, stdout );
 		    else 
 			exit(0);
 		} 
@@ -85,9 +91,9 @@ main(argc, argv) int argc; char *argv[];
 	close( fdo[i][1] );
     /* execute processes */
 	if (argc == 3)
-	    execlp( "/bin/csh", "csh", "-c", argv[2], 0);
+	    execlp( "/bin/csh", "csh", "-c", argv[2], (char *) 0);
 	else
-	    execlp( "/bin/csh", "csh", "-c", argv[i+2], 0);
+	    execlp( "/bin/csh", "csh", "-c", argv[i+2], (char *) 0);
 
 	ERR("chan: We NEVER come here!");
     }
@@ -104,7 +110,7 @@ main(argc, argv) int argc; char *argv[];
     }
 
     if ( !isatty(0) ) 
-	while( fread( &frame[0], sizeof(float), nchan, stdin ) ) { 
+	while( fgetfbuf( &frame[0], nchan, stdin ) == nchan ) { 
 	for ( i = 0; i < nchan; i++ )
 	    if ( !fwrite( &frame[i], sizeof(float), 1, pipe_in[i] ) )
 		ERR("chan: unable to write process input pipes\n");

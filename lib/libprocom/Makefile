@@ -18,7 +18,8 @@ OBJS =		fgetfloat.o fputfloat.o \
 			fgetshort.o fputshort.o \
 			fgetsbuf.o fputsbuf.o \
 			fgetsample.o \
-			fgetlong.o fputlong.o
+			fgetlong.o fputlong.o \
+			bufio.o
 
 .c.o:
 		${CC} ${CFLAGS} -c $*.c

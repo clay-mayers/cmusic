@@ -6,7 +6,7 @@
 #include <carl/procom.h>
 
 /* 
- * finitbuf - initialize floatsam buffer 
+ * finitbuf - initialize state for a file 
  */
 
 extern short _samplesize;
@@ -14,20 +14,12 @@ extern short _samplesize;
 finitbuf(iop)
 	FILE *iop;
 {
-
 	register struct fltbuf *fbp;
 
 	fbp = &fb[fileno(iop)];
-
-	/*
-	 * once-only initialization of fbuf, pos, and n 
-	 */
-	if (fbp->gpflt == 0) {
-		if ((fbp->fbuf = (float *) malloc(P_BUFSIZE)) == NULL)
-			return(-1);
+	if (fbp->gpflt == 0) {		/* once only */
 		fbp->ssize = _samplesize;
-		fbp->bufsiz = P_BUFSIZE / fbp->ssize;
-		fbp->n = fbp->pos = fbp->cpos = 0;	/* force first write */
+		fbp->nback = fbp->bpos = fbp->cpos = 0;
 		fbp->gpflt = 1;
 	}
 	return(0);

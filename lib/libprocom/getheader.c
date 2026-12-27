@@ -13,7 +13,7 @@
  * side effects:
  * 	If header exists, parses header into fb[fileno(iop)]->p.
  * 	Sets fb[fileno(iop)]->prop to HAS_HEADER on success.
- * 	Aligns fb[fileno(iop)]->pos to read first sample.
+ * 	Leaves the file at the first sample.
  *	If a header symbol is too long, a diagnostic is printed to stderr.
  * returns:
  * 	pointer to property list if header exists and was read successfully,
@@ -26,6 +26,7 @@
  * 		NULL if no header was present, or error occurred.
  * 	It can be called at any point during the time the iop is open,
  *		whether or not fgetfloat() has been called on this iop.
+ *	Call forgetheader() before closing a file other than stdin.
  */
 
 extern short _samplesize;
@@ -35,43 +36,28 @@ getheader(iop)
 	FILE *iop;
 {
 	register struct fltbuf *fbp;
-	register int n;
-	register char *c;
-
-	if (finitbuf(iop))
-		return(NULL);
+	register int c;
 
 	fbp = &fb[fileno(iop)];
 
-	if (fbp->prop == HAS_HEADER)	
-		/* parsed header already exists */
-		return(fbp->p);		/* yes */
-# ifdef NOTDEF
-	else if (fbp->prop == NO_HEADER)
-		return(NULL);		/* looked already and not found one */
-# endif NOTDEF
+	if (fbp->gpflt)		/* looked already: header, or NULL if none */
+		return(fbp->prop == HAS_HEADER ? fbp->p : NULL);
+	if (finitbuf(iop))
+		return(NULL);
 
-	fbp->prop = NO_HEADER;		/* looking for header the first time */
-	if (fbp->cpos >= fbp->n) {
-		if ((fbp->n = read(fileno(iop),(char *)fbp->fbuf,P_BUFSIZE))<=0)
+	/* peek at data, stopping where it stops looking like a header */
+	while (fbp->nback < sizeof(H_HEAD)) {
+		if ((c = getc(iop)) == EOF)
 			return(NULL);
-		fbp->pos = fbp->cpos = 0;
+		fbp->back[fbp->nback++] = c;
+		if (fbp->back[fbp->nback-1] != H_HEAD[fbp->nback-1])
+			return(NULL);		/* no header */
 	}
-
-	c = (char *) &fbp->fbuf[fbp->pos];	/* peek at data */
-	if (!strcmp(c, H_HEAD)) {	/* yes, Virginia, there is a header */
-		if ((n = parseprop(iop)) <= 0) {/* go get it */
-			fbp->ssize = _samplesize;
-			fbp->n /= fbp->ssize;	
-			return(NULL);		/* failure */
-		} else {
-			fbp->prop = HAS_HEADER;
-			return(fbp->p);		/* success */
-		}
-	}
-	fbp->ssize = _samplesize;
-	fbp->n /= fbp->ssize;	
-	return(NULL);				/* no header */
+	/* yes, Virginia, there is a header */
+	if (parseprop(iop) <= 0)		/* go get it */
+		return(NULL);			/* failure */
+	fbp->prop = HAS_HEADER;
+	return(fbp->p);				/* success */
 }
 
 parseprop(iop)
@@ -141,32 +127,28 @@ gchar(cp, iop)
 	char *cp;
 	FILE *iop;
 {
-	register struct fltbuf *fbp;
-	register char *x;
+	register int n;
 
-	fbp = &fb[fileno(iop)];
-	if (fbp->cpos >= fbp->n) {
-		if ((fbp->n = read(fileno(iop),(char *)fbp->fbuf,P_BUFSIZE))<=0)
-			return(fbp->n);
-		fbp->pos = fbp->cpos = 0;
-	}
-	x = (char *) &fbp->fbuf[0];
-	*cp = x[fbp->cpos++];
-	fbp->pos = fbp->cpos / fbp->ssize;
-	return(fbp->ssize);
+	if ((n = getbytes(cp, 1, 1, iop)) > 0)
+		fb[fileno(iop)].cpos++;
+	return(n);
 }
+
+/*
+ * bump - set the sample size and skip the padding after the header
+ */
 
 bump(iop, samplesize)
 	FILE *iop;
 	short samplesize;
 {
 	register struct fltbuf *fbp;
+	char c;
 
 	fbp = &fb[fileno(iop)];
 
 	fbp->ssize = samplesize;
-	fbp->n /= fbp->ssize;		/* compute how many samps are left */
-	fbp->pos = fbp->cpos / fbp->ssize;
-	if ((fbp->cpos % fbp->ssize) > 0)
-		fbp->pos++;		/* round up */
+	while (fbp->cpos % fbp->ssize != 0)
+		if (gchar(&c, iop) <= 0)
+			break;
 }

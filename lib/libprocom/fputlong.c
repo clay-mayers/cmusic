@@ -25,24 +25,12 @@ fputlong(sp, iop)
 	long *sp;
 	FILE *iop;
 {
-	register struct fltbuf *fbp;
-	register long *sx;
-
-	fbp = &fb[fileno(iop)];		/* get fid buffer pointer */
-	if (fbp->gpflt == 0) {		/* first time? */
+	if (fb[fileno(iop)].gpflt == 0) {	/* first time? */
 		set_sample_size(sizeof(long));
 		if (pinit(iop))		/* make sure everything is set up */
 			return(-1);
 	}
-
-	if (fbp->pos >= fbp->bufsiz) {
-		fbp->n = write(fileno(iop), fbp->fbuf, P_BUFSIZE);
-		if (fbp->n <= 0)
-			return(fbp->n);
-		fbp->n /= fbp->ssize;
-		fbp->pos = 0;
-	}
-	sx = (long *) fbp->fbuf;
-	sx[fbp->pos++] = *sp;
-	return(fbp->ssize);
+	if (putbytes((char *) sp, sizeof(long), 1, iop) != 1)
+		return(-1);
+	return(sizeof(long));
 }

@@ -13,6 +13,7 @@
 */
 
 #include <stdio.h>
+#include <carl/carl.h>
 #include <stdlib.h>
 #include <unistd.h>
 #define MAXCHAN 4
@@ -35,6 +36,11 @@ main(argc, argv) int argc; char *argv[]; {
     for(i = 0; i < nchan; i++)
 	if( pipe( &fdi[i][0] ) < 0 || pipe( &fdo[i][0] ) < 0)
 	    ERR("para: pipe overflow\n");
+/*
+ *   read the header, if any, before forking, so that it is not taken for
+ *   sound and the process that writes stdout can pass it on
+ */
+    if ( !isatty(0) ) getheader(stdin);
 /* 
    spouse process which sums output pipes, and writes on stdout
 */
@@ -50,7 +56,7 @@ main(argc, argv) int argc; char *argv[]; {
 	 float sum;
 	    for(sum = 0.0, i = 0; i < nchan; i++, sum += sample)
 		data = fread( &sample, sizeof(float), 1, pipe_out[i] ); 
-	    if (data) fwrite( &sum, sizeof(float), 1, stdout );
+	    if (data) putfloat( &sum );
 		else exit(0);
 	} else while(1){ 
 	 register float sum;
@@ -75,9 +81,9 @@ main(argc, argv) int argc; char *argv[]; {
 	close( fdo[i][1] );
     /* execute processes */
 	if(argc == 3)
-	    execlp( "/bin/csh", "csh", "-c", argv[2], 0);
+	    execlp( "/bin/csh", "csh", "-c", argv[2], (char *) 0);
 	else
-	    execlp( "/bin/csh", "csh", "-c", argv[i+2], 0);
+	    execlp( "/bin/csh", "csh", "-c", argv[i+2], (char *) 0);
 
 	ERR("para: We NEVER come here!");
     }
@@ -92,7 +98,7 @@ main(argc, argv) int argc; char *argv[]; {
 	    ERR("para: fdopen failed\n");
     }
 
-    if( !isatty(0) ) while( fread( &sample, sizeof(float), 1, stdin ) ){
+    if( !isatty(0) ) while( getfloat( &sample ) > 0 ){
 	for( i = 0; i < nchan; i++ )
 	    if( !fwrite( &sample, sizeof(float), 1, pipe_in[i] ) )
 		ERR("para: unable to write process input pipes\n");

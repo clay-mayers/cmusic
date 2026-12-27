@@ -58,6 +58,7 @@ FUN *rautoxfun(name)
 		if (input < f->min_y) f->min_y = input;
 		if (input > f->max_y) f->max_y = input;
 		}
+	forgetheader(fp);
 	fclose(fp);
 	f->min_x = 0; f->max_x = i-1;
 	f->y = (float *) realloc(f->y, i*sizeof(float));

@@ -12,7 +12,7 @@ main(argc, argv)
 	char **argv;
 {
 	PROP *proplist;
-	short perr;
+	short perr = 0;
 	short s, *ps = &s;
 	float x;
 	char ch;

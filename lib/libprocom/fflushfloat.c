@@ -31,14 +31,7 @@ fflushf(iop)
 		if (pinit(iop))		/* make sure everything is set up */
 			return(-1);
 	}
-
-	if (fbp->pos > 0) {
-		fbp->n = write(fileno(iop), fbp->fbuf, fbp->pos*fbp->ssize);
-		fbp->pos = fbp->cpos = 0;
-	}
-	free(fbp->fbuf);
-	if (fbp->n <= 0)
-		return(fbp->n); 
-	else 
-		return(fbp->ssize);
+	if (fflush(iop) != 0)
+		return(-1);
+	return(fbp->ssize);
 }

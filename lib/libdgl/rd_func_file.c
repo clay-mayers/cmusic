@@ -31,6 +31,10 @@ FUNCTION *read_func_file(name, def_seq_type)
 		return(NULL);
 	}
 	x = read_func_fid(fp, def_seq_type);
+	forgetheader(fp);
+	fclose(fp);
+	if (x == NULL)
+		return(NULL);
 	if (x->fname == NULL) {
 		x->fname = (char *) malloc(strlen(name)+1);
 		if (x->fname == NULL) {
@@ -39,7 +43,6 @@ FUNCTION *read_func_file(name, def_seq_type)
 		}
 		strcpy(x->fname, name);
 	}
-	fclose(fp);
 	return(x);
 }
 

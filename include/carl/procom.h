@@ -1,15 +1,18 @@
 #include <stdlib.h>
 #include <strings.h>
 
+/*
+ * Header and samples both go through stdio, so they stay in order and can be
+ * mixed with fread() and fwrite() on the same FILE.
+ */
 struct fltbuf {
-	float	*fbuf;		/* floatsam buffer */
-	long	bufsiz;		/* size of floatsam buffer */
-	short	pos;		/* floatsam index */
-	short	cpos;		/* char index for header */
-	short	n;		/* count from last read/write call */
+	char	back[8];	/* bytes read while looking for a header */
+	short	nback;		/* number of bytes in back */
+	short	bpos;		/* next byte of back to hand out */
+	long	cpos;		/* bytes of header read or written so far */
 	short	ssize;		/* sample size in bytes */
 	char	prop;		/* property list status */
-	char	gpflt;		/* getfloat/putfloat status */
+	char	gpflt;		/* set once the header has been looked for or sent */
 	struct	proplist *p;	/* bi-directional linked list of properties */
 };
 

@@ -46,14 +46,7 @@ done
 wait
 cat "$T"/*.res
 
-# Not fixed yet: the header is written after the first samples, so the next
-# program in a pipe reads it as sound. The real peak of toot is 0.1868.
-peak=$( (cd tests/scores && "$TOP/cmusic/cmusic" -q toot.sc 2>/dev/null) | "$TOP/frm/peak" | awk '{print ($2 > 0.18 && $2 < 0.19) ? "ok" : "bad"}')
-if [ "$peak" = ok ]; then
-	echo "ok    pipe into peak (no longer a known failure: update tests/check.sh)"
-else
-	echo "KNOWN pipe into peak: wrong peak, header is read as sound"
-fi
+sh tests/header.sh "$T" | tee "$T/header.res"
 
 if grep -q '^FAIL' "$T"/*.res; then echo "check FAILED"; exit 1; fi
 echo "check passed"

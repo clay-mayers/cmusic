@@ -23,33 +23,10 @@
 
 fgetsbuf(sp, n, iop)
 	short *sp;
-	short n;
+	int n;
 	FILE *iop;
 {
-	register struct fltbuf *fbp;
-	register short i;
-	register short *sx;
-
-	fbp = &fb[fileno(iop)];			/* get fid buffer pointer */
-	if (fbp->gpflt == 0) {			/* first time? */
-		set_sample_size(sizeof(short));
-		if (finitbuf(iop))	/* setup buffer */
-			return(-1);
-		if (!fbp->prop) 		/* go get header */
-			getheader(iop);
-	}
-
-	sx = (short *) fbp->fbuf;
-	for (i = 0; i < n; i++) {
-		if (fbp->pos >= fbp->n) {
-			if ((fbp->n = read(fileno(iop), 
-				(char *)sx, P_BUFSIZE)) <= 0)
-					return(fbp->n < 0 ? fbp->n : i);
-			fbp->pos = 0;
-			fbp->n /= fbp->ssize;
-		}
-		*sp++ = sx[fbp->pos++];
-	}
-
-	return(n);		/* success */
+	if (ginit(iop, sizeof(short)))
+		return(-1);
+	return(getbytes((char *) sp, sizeof(short), n, iop));
 }

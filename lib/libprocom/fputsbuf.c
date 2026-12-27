@@ -22,30 +22,13 @@
 
 fputsbuf(sp, n, iop)
 	short *sp;
-	short n;
+	int n;
 	FILE *iop;
 {
-	register struct fltbuf *fbp;
-	register short i;
-	register short *sx;
-
-	fbp = &fb[fileno(iop)];		/* get fid buffer pointer */
-	if (fbp->gpflt == 0) {		/* first time? */
+	if (fb[fileno(iop)].gpflt == 0) {	/* first time? */
 		set_sample_size(sizeof(short));
 		if (pinit(iop))		/* make sure everything is set up */
 			return(-1);
 	}
-
-	sx = (short *) fbp->fbuf;
-	for (i = 0; i < n; i++) {
-		if (fbp->pos >= fbp->bufsiz) {
-			fbp->n = write(fileno(iop), sx, P_BUFSIZE);
-			if (fbp->n <= 0)
-				return(fbp->n);
-			fbp->n /= fbp->ssize;
-			fbp->pos = 0;
-		}
-		sx[fbp->pos++] = *sp++;
-	}
-	return(n);
+	return(putbytes((char *) sp, sizeof(short), n, iop));
 }
