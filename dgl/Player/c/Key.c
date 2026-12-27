@@ -22,7 +22,7 @@ double Key(str)
 	char dset = 0;
 	register int pc = pc_oct(str, &oct, NULL, &doct, &dset);
 
-	if (Player_stat & P_REST_SET|P_EXPR_ERR == 0)
+	if ((Player_stat & (P_REST_SET|P_EXPR_ERR)) == 0)
 		return(pc + (PITCHES * (oct + 4.0)));
 	else
 		return(1.0);

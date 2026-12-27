@@ -25,7 +25,7 @@ double Octave(str)
 
 	(void) pc_oct(str, &oct, NULL, &doct, &dset);
 
-	if (Player_stat & (P_REST_SET|P_EXPR_ERR) == 0)
+	if ((Player_stat & (P_REST_SET|P_EXPR_ERR)) == 0)
 		return((double) oct);
 	else
 		return(1.0);

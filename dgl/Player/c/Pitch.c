@@ -25,7 +25,7 @@ double Pitch(str)
 	
 	pc = pc_oct(str, &oct, NULL, &doct, &dset);
 
-	if (Player_stat & (P_REST_SET|P_EXPR_ERR) == 0)
+	if ((Player_stat & (P_REST_SET|P_EXPR_ERR)) == 0)
 		return(Scale[pc] * pow(2.0, (double) oct));
 	else
 		return(1.0);
