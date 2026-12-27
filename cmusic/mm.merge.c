@@ -2,12 +2,12 @@
 #include <stdlib.h>
 #include "mm.head.h"
 #include <signal.h>
-#define P2 (*(Params+2))
-#define P4 (*(Params+4))
+#define P2 ((Params+2)->f)
+#define P4 ((Params+4)->f)
 char mfn[16];
 
 char *merge(){
- float *PVars, *PParams;
+ union slot *PVars, *PParams;
  int i, PVerbose, nmfiles;
  FILE *mfile[1024];
  static char *mrgfn = "/tmp/mrgXXXXXX";
@@ -17,9 +17,9 @@ char *merge(){
 /*
  * Squirrel away p and v states.
  */
-    PParams = (float *) calloc(Nparams+1,sizeof(float));
+    PParams = (union slot *) calloc(Nparams+1,sizeof(union slot));
     for(i = 0; i <= Nparams; i++) *(PParams+i) = *(Params+i);
-    PVars = (float *) calloc(Nvars+1,sizeof(float));
+    PVars = (union slot *) calloc(Nvars+1,sizeof(union slot));
     for(i = 0; i <= Nvars; i++) *(PVars+i) = *(Vars+i);
 /*
  * Temporarily turn off verbosity, if on.
@@ -93,7 +93,7 @@ char *merge(){
 		PROUT("Illegal endsec statement\n",fld);
 		SEMIC;
 	    }
-	    for(i = 0; i <= Nparams; i++) *(Params+i) = 0;
+	    for(i = 0; i <= Nparams; i++) (Params+i)->f = 0;
 	    continue;
 	}
 	if(!strncmp("endmerge",fld,strlen(fld))) break;

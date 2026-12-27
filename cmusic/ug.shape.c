@@ -11,7 +11,7 @@ shape
 
 UGHEAD{
     UGINIT;
-    register float output, p4 = *(note->plist + 4);
+    register float output, p4 = (note->plist + 4)->f;
 
     if(TYPE(TABLE) != 'f'){	/* Find start of function if number given */
 	FORLIST(fp, next_fp, fplist) if(fp->f_index == (int) VAL(TABLE))break;

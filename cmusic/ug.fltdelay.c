@@ -63,7 +63,7 @@ UGHEAD{
 	    LEN(TABLE) = fp->f_len;
 	    TYPE(TABLE) = 'f';
 	}
-	p4 = *(note->plist+4);
+	p4 = (note->plist + 4)->f;
 	durcnt = LVAL(DURCNT) = p4 * Srate;
 	noicnt = LVAL(NOICNT) = VAL(NOISE) * Srate;
 	begcnt = LVAL(BEGCNT) = VAL(ONSET) * Srate;

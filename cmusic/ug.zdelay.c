@@ -17,7 +17,8 @@ zdelay
 UGHEAD{
     UGINIT;
     float *dbuf;
-    double d, md, out, do_delay();
+    double d, md, out;
+    float do_delay();
     long dlen, now;
     int t, t2, ntaps = (narg-6)/2;
 

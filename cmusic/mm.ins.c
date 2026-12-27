@@ -8,7 +8,7 @@ instrument(){
  float *nptr;
 
     BARE0("ins ");
-    field(fld,SIGS,SBRK); *(Params+2) = Time = getp2(fld);
+    field(fld,SIGS,SBRK); (Params+2)->f = Time = getp2(fld);
     if(Time < Now)SEQ(INS);
     if(Time > Now)synthesize();
     field(fld,SIGS,SBRK);
@@ -114,10 +114,10 @@ instrument(){
 	EXTEND(Bp, Blocks, (Bmax+1)*Lblocks, float);
     }
     if(Vextend){
-	EXTEND(Vp, Vars, Vmax+1, float);
+	EXTEND(Vp, Vars, Vmax+1, union slot);
     }
     if(Pextend){
-	EXTEND(Pp, Params, Pmax+1, float);
+	EXTEND(Pp, Params, Pmax+1, union slot);
     }
     if(Sextend){
 	if(Strvars) Strvars = 

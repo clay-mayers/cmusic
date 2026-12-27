@@ -55,9 +55,9 @@ extern float Now;	/* Synthesis complete time */
 extern float Future;	/* Greatest time mentioned so far */
 extern float Endtime;	/* Duration of Piece */
 extern float Maxamp;	/* Maximum amplitude */
-extern float *Tempo;	/* Tempo of Piece */
+extern int Tempo;	/* Index of v holding tempo of piece, or -1 */
 extern float *Dtempo;	/* Delta tempo of piece */
-extern float *Offset;	/* Offset of Piece */
+extern int Offset;	/* Index of v holding offset of piece, or -1 */
 
 extern FILE *Infile;	/* Input file */
 extern FILE *PInfile;	/* Saved Input file */
@@ -81,16 +81,16 @@ extern float *Blocks;	/* I/O blocks */
 extern float *Bp;	/* Spare i/o block pointer */
 extern long Bmax;	/* Max index of any B in any instrument */
 
-extern float *Vars;	/* Static variables */
-extern float *Vp;	/* Spare static variable pointer */
+extern union slot *Vars;	/* Static variables */
+extern union slot *Vp;	/* Spare static variable pointer */
 extern long Vmax;	/* Max index of any V */
 
 extern char **Strvars;	/* Pointers to static string variables */
 extern char **Strp;	/* Spare static string pointer */
 extern long Strmax;	/* Max index of any referenced S */
 
-extern float *Params;	/* Note parameters */
-extern float *Pp;	/* Spare note parameter pointer */
+extern union slot *Params;	/* Note parameters */
+extern union slot *Pp;	/* Spare note parameter pointer */
 extern long Pmax;	/* Max index of any referenced P */
 
 extern struct ins_struct *inslist;	/* Instrument definitions */

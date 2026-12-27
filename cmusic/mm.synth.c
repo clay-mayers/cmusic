@@ -30,7 +30,7 @@ synthesize(){
 	}
 	else {
 	   register float *Outptr;
-	   register struct note_struct *temp;
+	   register struct note_struct *temp, *nextnote;
 	   register struct ug_list *ug;
 	   register struct ug_adesc *uarg;
 	   int deferednotes = 0 ;
@@ -72,11 +72,11 @@ synthesize(){
 				uglens[j] = Lblocks; ugincs[j] = 1; j++; break;
 			     case 'v': 
 				ugtypes[j] = 'v';
-				ugargs[j].v = Vars + uarg->a_index;
+				ugargs[j].v = &(Vars + uarg->a_index)->f;
 				uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 			     case 'p': 
 				ugtypes[j] = 'p';
-				ugargs[j].v = note->plist + uarg->a_index;
+				ugargs[j].v = &(note->plist + uarg->a_index)->f;
 				uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 			     case 's': 
 				ugtypes[j] = 's';
@@ -90,12 +90,12 @@ synthesize(){
 				uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 			     case 'd':
 				ugtypes[j] = 'd';
-				ugargs[j].v = note->dlist + uarg->a_index;
+				ugargs[j].v = &(note->dlist + uarg->a_index)->f;
 				uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 			     case 'n':
 				ugtypes[j] = 'n';
-				ugargs[j].v = note->nlist + uarg->a_index;
-				*(note->nlist + uarg->a_index) = 
+				ugargs[j].v = &(note->nlist + uarg->a_index)->f;
+				(note->nlist + uarg->a_index)->f = 
 				    *(ins->n_list + uarg->a_index);
 				uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 			     case 'f':
@@ -141,11 +141,11 @@ synthesize(){
 				    uglens[j] = Lblocks; ugincs[j] = 1; j++; break;
 				 case 'v': 
 				    ugtypes[j] = 'v';
-				    ugargs[j].v = Vars + uarg->a_index;
+				    ugargs[j].v = &(Vars + uarg->a_index)->f;
 				    uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 				 case 'p': 
 				    ugtypes[j] = 'p';
-				    ugargs[j].v = note->plist + uarg->a_index;
+				    ugargs[j].v = &(note->plist + uarg->a_index)->f;
 				    uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 				 case 's': 
 				    ugtypes[j] = 's';
@@ -159,12 +159,12 @@ synthesize(){
 				    uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 				 case 'd':
 				    ugtypes[j] = 'd';
-				    ugargs[j].v = note->dlist + uarg->a_index;
+				    ugargs[j].v = &(note->dlist + uarg->a_index)->f;
 				    uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 				 case 'n':
 				    ugtypes[j] = 'n';
-				    ugargs[j].v = note->nlist + uarg->a_index;
-				    *(note->nlist + uarg->a_index) = 
+				    ugargs[j].v = &(note->nlist + uarg->a_index)->f;
+				    (note->nlist + uarg->a_index)->f = 
 					*(ins->n_list + uarg->a_index);
 				    uglens[j] = 1.0; ugincs[j] = 0; j++; break;
 				 case 'f':
@@ -196,7 +196,9 @@ synthesize(){
     /* The following section of this program deletes spent notes from the
        note list, reclaiming storage as it goes.
     */
-		FORLIST(note, next_note, notelist) if(note->n_end <= Now){
+		for(note = notelist; note; note = nextnote){
+		    nextnote = note->next_note; /* note may be freed below */
+		    if(note->n_end > Now)continue;
 		    UNLINK(note, next_note, notelist, temp);
 		    if(note->plist) free(note->plist);
 		    if(note->dlist) free(note->dlist);

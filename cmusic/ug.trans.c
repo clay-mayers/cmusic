@@ -36,14 +36,14 @@ UGHEAD{
 	    return ;
 	}
 	for( ; SS1<=SSE; SS1 += 3)
-	 if( *(note->plist+4) * Srate * 
+	 if( (note->plist + 4)->f * Srate * 
 	   (VAL(SS1) - VAL((SS1-3))) / VAL(SSE) < 1.0) {
 	    Error++ ;
 	   PROUT("TRANS: Non-increasing time values at time %.3f\n", VAL(SS1)) ;
 	    return ;
 	 }
 	SS1 = VAL(SEGNO)*3. + 4. ;
-	VAL(SEGLEN) = *(note->plist+4) * Srate * 
+	VAL(SEGLEN) = (note->plist + 4)->f * Srate * 
 	  (VAL(SS1) - VAL(SS0)) / VAL(SSE) ;
     }
     SS1 = VAL(SEGNO)*3. + 4. ;
@@ -66,7 +66,7 @@ UGHEAD{
 		SS1 = VAL(SEGNO)*3. + 4. ;
 		SS0 = (VAL(SEGNO) - 1.0)*3. + 4. ;
 		SSE = narg - 2 ;
-		seglen = *(note->plist+4) * Srate *
+		seglen = (note->plist + 4)->f * Srate *
 		  (VAL(SS1) - VAL(SS0)) / VAL(SSE) ;
 		a = VAL(SS0+1) ;
 		d = VAL(SS1+1) - a ;

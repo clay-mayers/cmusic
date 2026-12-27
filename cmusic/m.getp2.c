@@ -9,7 +9,7 @@ float getp2(s)
     if(Mergeflag)Verbose = 0;
     beat = expr(s);
     if(Mergeflag)Verbose = PV;
-    if(Tempo)beat *= *Tempo;
-    if(Offset)beat += *Offset;
+    if(Tempo >= 0)beat *= (Vars + Tempo)->f;
+    if(Offset >= 0)beat += (Vars + Offset)->f;
     return( beat );
 }

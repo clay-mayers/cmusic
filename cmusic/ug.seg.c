@@ -33,7 +33,7 @@ UGHEAD{
 
 /* Replace zeros with values */
     if(nzero){
-	p4 = *(note->plist + 4); /* p4 is total note duration */
+	p4 = (note->plist + 4)->f; /* p4 is total note duration */
 	for(arg = 0; arg < nseg; arg++){
 	    if(VAL(INCR+arg) == 0.)continue;
 /* Subtract nonzero segment durations */

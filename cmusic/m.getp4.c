@@ -9,6 +9,6 @@ float getp4(s)
     if(Mergeflag)Verbose = 0;
     value = expr(s);
     if(Mergeflag)Verbose = PV;
-    if(Tempo)value *= *Tempo;
+    if(Tempo >= 0)value *= (Vars + Tempo)->f;
     return( value );
 }

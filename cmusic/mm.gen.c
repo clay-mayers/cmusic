@@ -16,7 +16,7 @@ generator(){
 
     BARE0("gen ");
     field(fld,SIGS,SBRK); 			/* Fetch Action Time */
-    *(Params+2) = Time = getp2(fld);
+    (Params+2)->f = Time = getp2(fld);
     if(Time < Now)SEQ(GEN);
     if(Time > Now)synthesize();
     field(gencmd,SIGS,SBRK); 			/* Fetch Generator Type */

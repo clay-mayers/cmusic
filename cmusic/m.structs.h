@@ -1,5 +1,17 @@
 /* DATA STRUCTURES */
 
+/*
+ * One p, v, d or literal value of a note. Most hold a float, but unit
+ * generators also keep pointers and longs in them between blocks (see FPTR,
+ * LVAL and PLOC in ug.defs.h). Those are 8 bytes on 64-bit machines, so a
+ * plain float array lets them overwrite the next value.
+ */
+union slot {
+    float f;
+    long  l;
+    void  *p;
+};
+
 struct ug_adesc {		/* ug argument descriptor */
     char a_type; 		/* arg type [bvdpfc] */
     int  a_index; 		/* index, if any (e.g., 3 for p3) */
@@ -39,9 +51,9 @@ struct note_struct {		/* entry in (linked) note list */
     float n_end;		/* ending time */
     int n_flags;		/* action flags */
     int nparams;		/* length of parameter list */
-    float *plist;		/* pointer to parameter (linear) list */
-    float *dlist;		/* pointer to dynamic (linear) list */
-    float *nlist;		/* pointer to number (linear) list */
+    union slot *plist;		/* pointer to parameter (linear) list */
+    union slot *dlist;		/* pointer to dynamic (linear) list */
+    union slot *nlist;		/* pointer to number (linear) list */
     long *ug_flags;		/* pointer to ugflag (linear) list */
     struct note_struct *next_note;/* link to next note definition */
 };

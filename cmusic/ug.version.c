@@ -70,7 +70,7 @@ UGHEAD{
     UGLOOP{
 	for( ; floor(sum) >= ii; ii++){
 	ffac = VAL(INCR)*ffacfac;
-	dprime = *(note->plist + 4)*Srate*ffac;
+	dprime = (note->plist + 4)->f*Srate*ffac;
 	d1 = dprime - (VAL(D) - VAL(C) + tau/2);
 	d2 = dprime - tau - 1;
 	    oo = o;
@@ -163,7 +163,7 @@ UGHEAD{
     UGLOOP{
 	for( ; floor(sum) >= ii; ii++){
 	ffac = VAL(INCR)*ffacfac;
-	dprime = *(note->plist + 4)*Srate*ffac;
+	dprime = (note->plist + 4)->f*Srate*ffac;
 	d1 = dprime - (VAL(D) - VAL(C) + tau/2);
 	d2 = dprime - tau - 1;
 	    oo = o;

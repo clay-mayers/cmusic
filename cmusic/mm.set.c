@@ -41,10 +41,10 @@ set(){
 	       } else index = atoi(&fld[1]);
 		if(index > Vmax){
 		    Vmax = index;
-		    EXTEND(Vp, Vars, Vmax+1, float);
+		    EXTEND(Vp, Vars, Vmax+1, union slot);
 		}
-	       Tempo = (Vars + index);
-	       *Tempo = 1.0;
+	       Tempo = index;
+	       (Vars + Tempo)->f = 1.0;
 	    } else {
 		    Error++;
 		    PROUT("Illegal tempo field\n",index);
@@ -66,10 +66,10 @@ set(){
 	       } else index = atoi(&fld[1]);
 		if(index > Vmax){
 		    Vmax = index;
-		    EXTEND(Vp, Vars, Vmax+1, float);
+		    EXTEND(Vp, Vars, Vmax+1, union slot);
 		}
-	       Offset = (Vars + index);
-	       *Offset = 0.0;
+	       Offset = index;
+	       (Vars + Offset)->f = 0.0;
 	    } else {
 		    Error++;
 		    PROUT("Illegal offset field\n",index);

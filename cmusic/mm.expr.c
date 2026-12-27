@@ -55,22 +55,22 @@ float expr(string) char *string;{
 		 }
 		if(n > Pmax){
 		    Pmax = n;
-		    EXTEND(Pp, Params, Pmax+1, float);
+		    EXTEND(Pp, Params, Pmax+1, union slot);
 		    PROUT("%d note parameters (due to expression reference).\n",
 			Pmax+1);
 		}
-		stack[++top] = *(Params + n);
+		stack[++top] = (Params + n)->f;
 		continue;
 	    }
 	    if(sym[0]=='v'){
 		n = atoi(&sym[1]);
 		if(n > Vmax){
 		    Vmax = n;
-		    EXTEND(Vp, Vars, Vmax+1, float);
+		    EXTEND(Vp, Vars, Vmax+1, union slot);
 		   PROUT("%d static variables (due to expression reference).\n",
 			Vmax+1);
 		}
-		stack[++top] = *(Vars + n);
+		stack[++top] = (Vars + n)->f;
 		continue;
 	    }
 	    for (i = strlen(sym)-1; i >=0; i--)

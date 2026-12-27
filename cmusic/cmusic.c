@@ -161,6 +161,6 @@ init(){
 	Grevblock = (float *) calloc(Lblocks,sizeof(float));
     }
 
-    if(!Vars) Vars = Vp = (float *) calloc((Vmax = Nvars)+1,sizeof(float));
-    if(!Params) Params = Pp = (float *) calloc((Pmax = Nparams)+1,sizeof(float));
+    if(!Vars) Vars = Vp = (union slot *) calloc((Vmax = Nvars)+1,sizeof(union slot));
+    if(!Params) Params = Pp = (union slot *) calloc((Pmax = Nparams)+1,sizeof(union slot));
 }

@@ -4,11 +4,11 @@
 
 variable(){
  int i, index;
- float *fptr;
+ float val;
  char *sptr;
 
     BARE0("var ");
-    if(bc != ';'){bc = field(fld,SIGS,SBRK); *(Params+2) = Time = getp2(fld);}
+    if(bc != ';'){bc = field(fld,SIGS,SBRK); (Params+2)->f = Time = getp2(fld);}
     if(!Merging){
 	if(Time > 0 && Time < Now)SEQ(SEC);
 	if(Time > Now)synthesize();
@@ -26,17 +26,17 @@ variable(){
 	       } else index = atoi(&fld[1]);
 		if(index > Pmax){
 		    Pmax = index;
-		    EXTEND(Pp, Params, Pmax+1, float);
+		    EXTEND(Pp, Params, Pmax+1, union slot);
 		}
-	       fptr = (Params + index);
 	       if(bc != ';') do{
 		    bc = field(fld,SIGS,SBRK);
 		    if(index > Pmax){
 			Pmax = index;
-			EXTEND(Pp, Params, Pmax+1, float);
+			EXTEND(Pp, Params, Pmax+1, union slot);
 		    }
+		    val = expr(fld); /* may move Params */
+		    (Params + index)->f = val;
 		    index++;
-		    *fptr++ = expr(fld);
 	       } while (bc != ';');
 		break;
      case 'v': if(bc == '['){ 
@@ -49,17 +49,17 @@ variable(){
 	       } else index = atoi(&fld[1]);
 		if(index > Vmax){
 		    Vmax = index;
-		    EXTEND(Vp, Vars, Vmax+1, float);
+		    EXTEND(Vp, Vars, Vmax+1, union slot);
 		}
-	       fptr = (Vars + index);
 	       if(bc != ';') do{
 		    bc = field(fld,SIGS,SBRK);
 		    if(index > Vmax){
 			Vmax = index;
-			EXTEND(Vp, Vars, Vmax+1, float);
+			EXTEND(Vp, Vars, Vmax+1, union slot);
 		    }
+		    val = expr(fld); /* may move Vars */
+		    (Vars + index)->f = val;
 		    index++;
-		    *fptr++ = expr(fld);
 	       } while (bc != ';');
 		break;
      case 's': if(bc == '['){ 

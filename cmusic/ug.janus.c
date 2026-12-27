@@ -13,7 +13,7 @@ janus
 UGHEAD{
     UGINIT;
     double PI = 4.*atan(1.) ;
-    long p4S = *(note->plist + 4)*Srate; /* note duration in samples */
+    long p4S = (note->plist + 4)->f*Srate; /* note duration in samples */
     long front = VAL(FRONT)*Srate ;	 /* front duration in samples */
     long back = VAL(BACK)*Srate ;	 /* back duration in samples */
     long backp = p4S - back ;	 	 /* back start in samples */
