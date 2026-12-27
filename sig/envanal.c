@@ -78,7 +78,7 @@ main(argc, argv)
  */
 
 	otty = isatty(1);
-	while ((ch = crack(argv,argv,"hv12gfP|b|p|d|y|s|D|Y|S|R|n|", 0))!= NULL)
+	while ((ch = crack(argc,argv,"hv12gfP|b|p|d|y|s|D|Y|S|R|n|", 0))!= NULL)
 		{
 		switch(ch)
 			{
@@ -114,7 +114,7 @@ main(argc, argv)
 			}
 		}
 
-	sb1 = (struct seg *) malloc(sizeof(struct seg)*nsegs);
+	sb1 = (struct seg *) calloc(nsegs+1, sizeof(struct seg));
 	durThresh *= srate;	/* convt to samples */
 	DurThresh *= srate;
 	sumThresh *= srate;
@@ -133,6 +133,7 @@ main(argc, argv)
 			{
 			fprintf(stderr, "ran out of pass1 seg storage!\n");
 			fprintf(stderr, "find out about the -n flag\n");
+			exit(1);
 			}
 		}
 
@@ -162,7 +163,7 @@ main(argc, argv)
 	    }
 	scnt1 = scnt;
 	scnt = avesegl = avesegv = ybrk = dbrk = xbrk = ycat = dcat = 0;
-	sb2 = (struct seg *) malloc(sizeof(struct seg)*i+1);
+	sb2 = (struct seg *) calloc(i+2, sizeof(struct seg));
 
 	if (verbose)
 		fprintf(stderr, 
@@ -344,7 +345,7 @@ putout(sb, n, srate)
 	if (omode & (PLOT | FLOAT))
 	    {
 	    static int cnt;
-	    char cseg, hseg;
+	    char cseg = '#', hseg;
 	    register float inc, div;
 	    float output;
 	    for ( cnt = i = 0; i <= n; i++ )

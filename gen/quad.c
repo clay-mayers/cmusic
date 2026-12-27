@@ -13,13 +13,13 @@ char outop;
 main(argc, argv)
 	char **argv;
 {
-	LIST *rfun(), *Head, *L;
+	LIST *rfun(), *Head = NULL, *L;
 	FILE *fp, *fopen();
 	char ch, crack();
-	float sfexpr(), getdistance(), *buf, *obuf, Offset;
+	float sfexpr(), getdistance(), *buf = NULL, *obuf, Offset;
 	int otty = isatty(1), n, i, nchans = 4, 
-		chan = -1, first = 1, len, pos=0, olen=1024;
-	float dur, inc, theta, sig1, sig2, distance, gamp, grev, dopp;
+		chan = -1, first = 1, len = 0, pos=0, olen=1024;
+	float dur = 0.0, inc = 0.0, theta, sig1, sig2, distance, gamp, grev, dopp;
 	float  getheta(), getcoeff(), *interp(), doppler();
 	int getquad();
 	float vsound = 340.0;	/* ~ velocity of sound */

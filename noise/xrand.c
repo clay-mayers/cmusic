@@ -26,7 +26,7 @@ xrand(lb, ub, rolloff, mix, seq)
 	}
 	sum = w * frand(lb, ub);
 	sum += f * onefrand(lb, ub, seq);
-	sum += b * brand(lb, ub, rolloff);
+	sum += b * brand(lb, ub, rolloff, seq);
 
 	return (sum);
 }

@@ -4,9 +4,9 @@
 
 main(narg,argv) int narg; char *argv[]; 
 {
-    float input, last;
+    float input, last = 0.;
     float thresh;
-    long eof, n, c, nchan, channel;
+    long eof, n = 0, c, nchan, channel;
 
     if(narg != 2){
 	fprintf(stderr, "CLICK Usage: click threshold\n");

@@ -1,0 +1,7 @@
+filter;
+NIcoeffs = 1
+NOcoeffs = 3
+ICoeffs =
+ 1.0
+OCoeffs =
+ 1.0 1.2 -.8

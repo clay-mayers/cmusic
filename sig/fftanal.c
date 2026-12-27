@@ -18,7 +18,7 @@ main(argc, argv)
 	int  argc;
 	char **argv;
 {
-	float input, last, srate = FDHISR, thresh = .0001;
+	float input, last = 0.0, srate = FDHISR, thresh = .0001;
 	int cnt = 0, dir = UP, nodes = 1024, wsize = 16384, i, j, 
 		floatsam = 1;
 	long samp = 0;

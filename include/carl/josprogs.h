@@ -31,7 +31,7 @@ typedef int filedes;
 #endif MIN
 #define BUT &&
 
-#define NAMSIZ 60	/* Allow for long paths */
+#define NAMSIZ 1024	/* Allow for long paths */
 #define STRSIZ 60
 #define CMDSIZ 12	/* Max number of chars in a command keyword */
 #define NWAIT  8192	/* Number of samples between `.'s */

@@ -57,7 +57,7 @@ main(argc, argv)
 	if (argc == 1)
 		cannonfodder();
 
-	while ((ch = crack(argc, argv, "s|S|L|IFochC|")) != NULL) 
+	while ((ch = crack(argc, argv, "s|S|L|IFochC|", 0)) != NULL) 
 		{
 		switch(ch) 
 			{

@@ -8,7 +8,7 @@ main(narg,argv) int narg; char *argv[];
     float dur, rise, fall;
     int samp;
 
-    if(narg != 2){
+    if(narg != 4){
 fprintf(stderr, "usage: window duration rise fall (times in samples)\n");
 	exit(-1);
     } else dur = expr(argv[1]);

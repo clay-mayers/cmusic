@@ -23,6 +23,7 @@ float expr(string) char *string;{
 
     exprerr = 0;
     rpnp = rpn;
+    stack[0] = 0.0;	/* value of an empty string */
     strncpy(rpn,polish(string,UNOPS,BINOPS,POSTOPS),LRPN);
 
     while(strlen(rpnp)){

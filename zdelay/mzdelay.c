@@ -62,7 +62,7 @@ main(argc, argv)
 		
 
 	scnt = dur * srate;
-	zbuf = (float *) malloc(sizeof(float) * maxdlt);
+	zbuf = (float *) calloc(maxdlt, sizeof(float));
 
 	while (n = getfloat(&input) > 0) {
 		float output, inc, zdelay(), incrfun();

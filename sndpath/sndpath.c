@@ -755,7 +755,7 @@ splineit()
 	float *xnod, *ynod, *tnod;
 	float *spline();
 
-	if (nod == NULL) return(-1);
+	if (Head == NULL) return(-1);
 	nodes = cntlist(Head);
 	if (nodes <= 0) 
 		{ statln("No points to plot!"); return(-1); }

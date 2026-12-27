@@ -1,0 +1,23 @@
+gaindelay|gaindelay .5 100 < IN
+comb|comb .7 100 < IN
+reverb|reverb .7 200 < IN
+filter|filter DIR/iir.flt < IN
+convolve|convolve DIR/fir.flt < IN
+lpc|lpc -l12 -w500S -R16000 /dev/null < IN
+lpccovar|lpc -k8 -b100S -w400S -R16000 /dev/null < IN
+lprev|lprev -d.05 -R16000 -g.5 -C.7 < IN
+pvoc|pvoc -N256 -R16000 < IN
+pvoctime|pvoc -N256 -T1.5 -R16000 < IN
+pvocpitch|pvoc -N256 -P1.25 -R16000 < IN
+convert|convert -R16000 -r11025 < IN
+convertup|convert -R16000 -r32000 < IN
+derivative|derivative < IN
+energy|energy -R16000 -w.01 -s.005 < IN
+envelope|envelope < IN
+fftanal|fftanal -n5 -R16000 < IN
+janus|janus -b100S -e200S -R16000 < IN
+median|median < IN
+pitch|pitch -l80 -u300 -r100 -R16000 < IN
+cspline|cspline -L64 0 0 1 1 2 .5 3 0
+gen2|gen2 -L64 -o 1 .5 .25 0 .1 2
+gen4|gen4 -L100 0 0 -3 .2 1 0 .7 .5 2 1 0

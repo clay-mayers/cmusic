@@ -30,7 +30,7 @@ main(argc,argv) int argc; char *argv[];
 	    {
 	    switch(c)
 		    {
-		    case 't':	textmode++;
+		    case 't':	textmode++; break;
 		    case 'l':	min = sfexpr(arg_option, 1.0); break;
 		    case 'u':	max = sfexpr(arg_option, 1.0); break;
 		    case 'm':	max = sfexpr(arg_option, 1.0); 
@@ -60,7 +60,7 @@ main(argc,argv) int argc; char *argv[];
 
     for (i = arg_index, j = 0; i < argc; i++, j++)
 	{
-	if (j > NFILES) 
+	if (j >= NFILES) 
 		{ 
 		fprintf(stderr, "cmpsig: too many files (lim. 16)\n"); 
 		exit(1);

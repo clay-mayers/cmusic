@@ -6,7 +6,7 @@
 main(argc, argv)
 	char          **argv;
 {
-	float           input, output, scale = 1.0, *func, max = 0;
+	float           input, output, scale = 1.0, *func = NULL, max = 0;
 	int             otty = isatty(1);
 	char            ch;
 	long            len = (unsigned) -1 >> 1, cnt = 0;

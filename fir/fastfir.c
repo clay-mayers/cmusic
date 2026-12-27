@@ -258,7 +258,7 @@ main(argc, argv)
 
 	if (isatty(1) == 0){				/* optional output */
 		sprintf(cbuf, "%f", srate);
-		stdheader(stdout, NULL, cbuf, 1, H_FLOATSAM);
+		stdheader(stdout, NULL, cbuf, "1", H_FLOATSAM);
 		for (i = -n + 1; i < n; i++){
 			ia = (i > 0) ? i : -i;
 			putfloat(h + ia);

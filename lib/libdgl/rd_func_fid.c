@@ -25,8 +25,8 @@ FUNCTION *read_func_fid(fp, set_seq_type)
 	FILE *fp;
 	char *set_seq_type;
 {
-	int i = 0, len;
-	float sample, *f, *x, *y;
+	int i = 0, len = 0;
+	float sample, *f = NULL, *x, *y;
 	FUNCTION *p;
 	char *type = NULL, *name = NULL, *def_type = H_MONO_IN_X;
 	PROP *q, *u;

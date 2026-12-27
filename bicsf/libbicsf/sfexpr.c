@@ -32,6 +32,7 @@ float   sfexpr (string, timefac)
 	float tmpx;
 
 	rpnp = rpn;
+	stack[0] = 0.0;	/* value of an empty string */
 	(void) strncpy (rpn, polish (string, UNOPS, BINOPS, POSTOPS), LRPN);
 
 	while (strlen (rpnp)) {

@@ -55,7 +55,7 @@ main(argc, argv)
 	FILE *fp;
 	char *pv;
 	int i, j;
-	int err;
+	int err = 0;
 
 	for (i = 1; i < argc; i++) {
 		pv = argv[i];

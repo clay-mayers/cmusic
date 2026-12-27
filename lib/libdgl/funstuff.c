@@ -40,7 +40,7 @@ FUN *rautoxfun(name)
 {
 	FUN *f;
 	FILE *fp, *fopen();
-	int bufsiz = BUFSIZ, sizeofbuf = sizeof(float)*BUFSIZ;
+	int bufsiz = BUFSIZ;
 	register int i = 0;
 	float input;
 
@@ -53,7 +53,7 @@ FUN *rautoxfun(name)
 	while (fgetfloat(&input, fp) > 0)
 		{
 		if (i >= bufsiz) f->y = 
-			(float *) realloc(f->y, bufsiz+=sizeofbuf);
+			(float *) realloc(f->y, (bufsiz+=BUFSIZ)*sizeof(float));
 		*(f->y+i++) = input;
 		if (input < f->min_y) f->min_y = input;
 		if (input > f->max_y) f->max_y = input;
@@ -84,7 +84,8 @@ float ntrpfun(f, x)
 
 
 /*
- * incrfun - treat function f as though made up of n points, indexed by i
+ * incrfun - treat function f as though made up of n points, indexed by i;
+ * its last value holds from there on
  */
 
 float incrfun(f, i, n)
@@ -92,7 +93,7 @@ float incrfun(f, i, n)
 {
 	register float x, y; 
 	float ntrpfun();
-	x = (float) i/n;
+	x = i < n ? (float) i/n : 1.0;
 	x *= f->max_x;
 	return(ntrpfun(f, x));
 	}

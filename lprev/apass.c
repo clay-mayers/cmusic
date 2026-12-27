@@ -37,7 +37,7 @@ apassinit()
     for (nap = 0; apdlys[nap] != -1.0; nap++) /* empty */ ;
     apz = (float **) malloc(sizeof(float **) * nap);
     aplens = (int *) malloc(sizeof(int *) * nap);
-    api = (int *) malloc(sizeof(int *) * nap);
+    api = (int *) calloc(sizeof(int *) * nap, 1);
     aps = (float **) malloc(sizeof(float **) * nap);
     apg2 = (float *) malloc(sizeof(float *) * nap);
     for (i = 0; i < nap; i++)

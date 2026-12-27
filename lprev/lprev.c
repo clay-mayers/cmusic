@@ -280,7 +280,7 @@ stallinit () {
 	else
 		D = -D;
 	stallsize = D + BUFSIZ;
-	stallbuf = (float *) calloc (sizeof (float) * stallsize, 1);
+	stallbuf = (float *) calloc (sizeof (float) * (stallsize + 1), 1);
 	op = 0;
 	ip = D;
 }

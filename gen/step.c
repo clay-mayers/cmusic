@@ -56,14 +56,14 @@ main(argc, argv)
 
 	if (isatty(1)) {
 		for (i = j = 0; i < flen; i++) {
-			if (i >= xval[j+1] && j+1 < lk) 
+			if (j+1 < lk && i >= xval[j+1]) 
 				j++;
 			printf("%f\n", yval[j]);
 		}
 	}
 	else {
 		for (i = j = 0; i < flen; i++) {
-			if (i >= xval[j+1] && j+1 < lk) 
+			if (j+1 < lk && i >= xval[j+1]) 
 				j++;
 			putfloat(&yval[j]);
 		}

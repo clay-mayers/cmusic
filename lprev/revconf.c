@@ -35,7 +35,7 @@ extern float *apg1, *apdlys, *cmbg1, *cmbdlys, *tdmg, *tdmt;
 revconf(name)
 	char *name;
 {
-	register int i, j, k;
+	register int i = 0, j = 0, k = 0;
 	int ndmtaps=1, ncmbs=1, nap=1;
 	char c, buf[BUFSIZ], *bufp1 = buf+1, *bufp2 = buf+2;
 	FILE *fp, *fopen();
@@ -76,6 +76,7 @@ revconf(name)
 		}
 	tdmt[i] = cmbdlys[j] = apdlys[k] = -1.0; /* terminate list */
 	fclose(fp);
+	return(0);
 	}
 
 

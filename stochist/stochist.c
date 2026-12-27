@@ -20,13 +20,13 @@ char  **argv;
 {
     int     i,
             j,
-            modeloc,
+            modeloc = 0,
             otty = isatty (1), nsamps = 0;
     float   lb = -3.0,
             ub = 3.0,
             input;
     float   mode,
-            mean,
+            mean = 0.,
             max = -HUGE,
             min = HUGE;
     float   sfexpr ();
@@ -35,7 +35,7 @@ char  **argv;
     if (isatty (0))
 	histohelp ();
 
-    while ((ch = crack (argc, argv, "l|u|m|n|L|hfN")) != NULL) {
+    while ((ch = crack (argc, argv, "l|u|m|n|L|hfN", 0)) != NULL) {
 	switch (ch) {
 	    case 'l': 
 		lb = sfexpr (arg_option, 1.0);
@@ -67,7 +67,7 @@ char  **argv;
     }
 
     thresh = (float *) malloc (sizeof (float) * (N + 1));
-    bin = (int *) malloc (sizeof (int) * (N + 1));
+    bin = (int *) calloc (N + 1, sizeof (int));
 
     for (i = 0; i <= N; i++)
 	thresh[i] = (float) i / N * (ub - lb) + lb;

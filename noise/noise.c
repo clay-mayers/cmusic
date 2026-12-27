@@ -99,7 +99,7 @@ main(argc, argv)
 		break;
 	case 'b':		/* correlated noise */
 		for (cnt = 0; cnt < ns; cnt++) {
-			output = brand(lb, ub, rolloff);
+			output = brand(lb, ub, rolloff, seq);
 			if (otty)
 				printf("%f\n", output);
 			else

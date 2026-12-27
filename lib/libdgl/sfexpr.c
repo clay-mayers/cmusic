@@ -27,6 +27,7 @@ float sfexpr(string, timefac)
     float tmpx;
 
     rpnp = rpn;
+    stack[0] = 0.0;	/* value of an empty string */
     strncpy(rpn,polish(string,UNOPS,BINOPS,POSTOPS),LRPN);
 
     while(strlen(rpnp))
@@ -45,7 +46,7 @@ float sfexpr(string, timefac)
 		    stack[++top] = n;
 	        } 
 	    else {
-		top++;
+		tmpx = 0.0;
 		sscanf(sym,"%f",&tmpx);
 		stack[++top] = tmpx;
 	    }

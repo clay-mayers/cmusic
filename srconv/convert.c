@@ -275,8 +275,8 @@ main(argc, argv)
 
 	for (i = 0; i < nMin; i++)
 		getfloat(nextIn);
-	for (i = 0; i < IBUF; i++)
-		if(getfloat(nextIn++) <= 0)
+	for (i = 0; i < IBUF; i++, nextIn++)
+		if(getfloat(nextIn) <= 0)
 			*nextIn = 0.;
 	jMin = -(wLen + 1) * L;
 	mMax = IBUF;

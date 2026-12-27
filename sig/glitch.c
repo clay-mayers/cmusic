@@ -87,6 +87,11 @@ saveerr(x, y, N)
 	hi = N - 1;
 	if (fabs(y) <= fabs(hist[hi]))
 		return;
+	if (hi == 0) {
+		hist[0] = y;
+		histind[0] = x;
+		return;
+	}
 	while (fabs(y) > fabs(hist[--hi])) {
 		hist[hi+1] = hist[hi];
 		histind[hi+1] = histind[hi];
@@ -128,7 +133,7 @@ diag(N)
 	}
 
 
-	for (i=0; i < N; i++)
+	for (i=0; i < k; i++)
 		printf("%d:\t%f\n",listind[i],list[i]);
 }
 

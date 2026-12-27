@@ -55,7 +55,7 @@ main(argc,argv)
 
     for (i = arg_index, nfiles = 0; i < argc; i++, nfiles++)
 	{
-	if (nfiles > NCHANS) 
+	if (nfiles >= NCHANS) 
 		{ 
 		fprintf(stderr, "cmpsig: too many files (lim. 8)\n"); 
 		exit(1);
@@ -141,7 +141,7 @@ exit(1);
 
 get_inputs()
 {
-	register int i, more;
+	register int i, more = 0;
 
 	if (nfiles == 0) {
 		for (i = 0; i < nchans; i++) {
@@ -149,8 +149,8 @@ get_inputs()
 			if (done[i] < 0) {
 				fprintf(stderr, "cmpsig: ran out of stdin\n");
 				exit(1);
-			more += done[i];
 			}
+			more += done[i];
 		}
 	} else {
 		for (i = more = 0; i < nfiles; i++) {

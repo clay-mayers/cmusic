@@ -30,11 +30,11 @@ main(argc, argv)
 		rflag = 0, 	/* print index in samples, time, or freq */
 		dflag = 0, 	/* print value in dB */
 		otty,		/* flag for tty on stdout */
-		N,		/* FFT size (if stdin is from spect) */
+		N = 0,		/* FFT size (if stdin is from spect) */
 		i, 
 		val;
 	long 			/* these are long since they can be large */
-		begin, 			/* starting sample */
+		begin = 0, 		/* starting sample */
 		end = INT_INFINITY, 	/* ending sample */
 		cnt;			/* current sample */
 	char ch;

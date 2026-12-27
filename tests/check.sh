@@ -55,6 +55,7 @@ else echo "FAIL  sound file header written by a 32-bit build"
 fi | tee "$T/sf.res"
 
 sh tests/header.sh "$T" | tee "$T/header.res"
+sh tests/tools.sh | tee "$T/tools.res"
 
 if grep -q '^FAIL' "$T"/*.res; then echo "check FAILED"; exit 1; fi
 echo "check passed"

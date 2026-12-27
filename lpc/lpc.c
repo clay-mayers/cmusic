@@ -29,10 +29,10 @@ main(argc, argv)
 		srate = 1.;	/* input sample rate */
 
 	long	begin = 0, 	/* number of samples to skip at start */
-		ns,		/* counter for skipping begin samples */
-		sdur = 1024; 	/* number of samples in window */
+		ns;		/* counter for skipping begin samples */
 
 	int 	i, j,
+		sdur = 1024, 	/* number of samples in window */
 		aflg = 0,	/* flag for autocorrelation method */
 		cflg = 0,	/* flag for covariance method */
 		order = 16;	/* number of poles in model */

@@ -152,8 +152,8 @@ main(argc, argv)
 		tvnxt,		/* counter for stepping thru time-var func */
 		tvlen;		/* length of time-varying function */
 
-	float	srate,		/* sample rate from header on stdin */
-		arate;		/* sample rate for header on stdout if -A */
+	float	srate = 0.,	/* sample rate from header on stdin */
+		arate = 0.;	/* sample rate for header on stdout if -A */
 
 	char	cbuf[72];	/* buffer for strings to write to header */
 

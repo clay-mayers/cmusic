@@ -8,7 +8,7 @@ catm(f1,f2,f3,f4,f5,f6,f7,f8,f9,f10)
 char *f1,*f2,*f3,*f4,*f5,*f6,*f7,*f8,*f9,*f10;
 {
     char *train;
-#   define nextcat(x) if(*x == NULLC)return(train); train = cat(train,x)
+#   define nextcat(x) if(x == NULL || *x == NULLC)return(train); train = cat(train,x)
 
     train=f1;
     nextcat(f2); nextcat(f3); nextcat(f4);

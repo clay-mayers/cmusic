@@ -14,7 +14,7 @@ main(argc, argv)
 	float sfexpr(), sr = FDLOSR, fc = 440.0, amp = 1.0, dur = 1.0;
 	char ch, waveform = 's';
 	long nsamps, silence = 0;
-	float fsilence;
+	float fsilence = 0.0;
 	float fcsr;
 
 	otty = isatty(1);
@@ -211,7 +211,7 @@ rampwave(ns, a, fcsr)
 	}
 
 impulse(ns, a, fcsr)
-	register long ns; register float a;
+	register long ns; register float a, fcsr;
 {
 	float output = a;
 	register long i;
@@ -244,7 +244,7 @@ pulsetrain(ns, a, fcsr)
 	}
 
 whitenoise(ns, a, fcsr)
-	register long ns; register float a;
+	register long ns; register float a, fcsr;
 {
 	register long i;
 	register long ran;
