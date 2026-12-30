@@ -6,12 +6,16 @@
 PROG =		todac
 
 DESTDIR =	../bin
-CFLAGS =	-O -I/usr/local/include
-LIBS =	        -lm -L/usr/local/lib -lportaudio 
+CFLAGS =	-O -std=gnu89
+# Where to find portaudio. Set these in the environment if it is not in
+# /usr/local (see README.md). make's built-in .c.o rule uses CPPFLAGS.
+CPPFLAGS ?=	-I/usr/local/include
+LDFLAGS ?=	-L/usr/local/lib
+LIBS =	        -lm -lportaudio
 OBJS =
 
 ${PROG}:	${PROG}.o ${OBJS}
-		${CC} ${PROG}.o ${OBJS} ${LIBS} -o ${PROG}
+		${CC} ${CFLAGS} ${LDFLAGS} ${PROG}.o ${OBJS} ${LIBS} -o ${PROG}
 
 install:
 		cp todac ${DESTDIR}

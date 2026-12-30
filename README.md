@@ -40,6 +40,14 @@ which will let you play your cmusic scores directly to an audio card.
     cd todac
     make 
     
+   If portaudio is not in /usr/local, set CPPFLAGS and LDFLAGS in your
+   environment to say where it is. For example, with Homebrew:
+
+    export CPPFLAGS="-I$(brew --prefix)/include"
+    export LDFLAGS="-L$(brew --prefix)/lib"
+
+   The toplevel make, which also builds todac, uses the same settings.
+
    To install this extra utility, just repeat item 6 above.
 
 Known issues:

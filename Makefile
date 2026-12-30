@@ -53,7 +53,9 @@ endif
 #   bicsf (cmusic soundfile unit generators), P_FLOAT (dgl), MTU (libbicsf)
 DEFS = -Dbicsf -DP_FLOAT -DMTU
 
-MFLAGS = CFLAGS="-g -O0 $(STD) $(WARN) $(DEFS) -I../../../include -I../../include -I../include -I /opt/homebrew/include" LFLAGS="-L../../lib"
+# Locations of external libraries (portaudio) are not set here. Put them in
+# CPPFLAGS and LDFLAGS in the environment; see README.md.
+MFLAGS = CFLAGS="-g -O0 $(STD) $(WARN) $(DEFS) -I../../../include -I../../include -I../include" LFLAGS="-L../../lib"
 
 all: progs install-local
 
